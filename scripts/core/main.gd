@@ -296,6 +296,10 @@ func _run_shots() -> void:
 		["11_rain_street", 13.0, 3, Vector3(1.2, 0, 22), Vector3(0, 0, -20), "street"],
 		["12_fog_square", 9.0, 4, Vector3(9, 0.15, 42.5), Vector3(-12, 2.2, 35), "ground"],
 		["13_hud_play", 15.0, 1, Vector3.ZERO, Vector3.ZERO, "hud"],
+		["14_park", 16.0, 1, Vector3(88, 0.3, 41), Vector3(100, 3.5, 24), "ground"],
+		["15_park_terrace", 11.0, 0, Vector3(108, 2.75, 22), Vector3(60, 0, 60), "ground"],
+		["16_plaza_life", 10.5, 1, Vector3(10, 0.15, 41), Vector3(-4, 0.4, 37.5), "ground"],
+		["17_photo_mode", 16.8, 1, Vector3.ZERO, Vector3.ZERO, "photo"],
 	]
 	for s in list:
 		var name: String = s[0]
@@ -317,6 +321,14 @@ func _run_shots() -> void:
 				animator.viewer = player
 				sky.set_follow(player)
 				hud.visible = true
+			"photo":
+				player.camera.make_current()
+				player.reset_to_spawn()
+				animator.viewer = player
+				sky.set_follow(player)
+				hud.visible = true
+				hud.enter_photo()
+				hud.set_filter(2)
 			"street":
 				pos.x = builder.terrain.street_center_x(pos.z) + pos.x
 				pos.y = builder.walk_height(pos.x, pos.z) + 1.75
@@ -337,4 +349,15 @@ func _run_shots() -> void:
 		var img := get_viewport().get_texture().get_image()
 		img.save_png(dir + "/" + name + ".png")
 		print("BALAT: ekran görüntüsü ", name, " ", img.get_size())
+		if mode == "photo":
+			# fotoğraf modunun kaydetme düğmesini gerçekten dene
+			await hud.take_photo()
+			var found := 0
+			var pd := DirAccess.open("user://photos")
+			if pd:
+				for f in pd.get_files():
+					if f.ends_with(".png"):
+						found += 1
+			print("BALAT: fotoğraf modu kaydı ", "TAMAM" if found > 0 else "YOK", " (", found, " dosya)")
+			hud.exit_photo()
 	get_tree().quit(0)

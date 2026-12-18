@@ -1,6 +1,9 @@
 # Değişiklikler
 
-## v1.0.7 (geliştiriliyor)
+## Geliştiriliyor
+- Fotoğraf modu: HUD'daki FOTO düğmesi arayüzü gizler; ÇEK ile ekran görüntüsü kaydedilir, 5 filtre (Normal, Siyah-Beyaz, Sepya, Sıcak, Soğuk) ve yakınlaştırma (+/−) var. Fotoğraflar uygulamanın kendi klasörüne (user://photos) kaydedilir; telefonun galerisine otomatik düşmez
+
+## v1.0.7 serisi
 - Mahallenin arkasına tepe, tepeye tırmanan evler, ağaçlar ve bir okul binası eklendi; menüde mahalle artık boşlukta durmuyor
 - Arka plan evlerinin pencereleri gece yanıyor
 - Karşı kıyıya gece şehir ışıkları eklendi
@@ -29,6 +32,5 @@
 
 ## Sırada
 - Ara sokaklar
-- Fotoğraf modu
 - Karşı kıyı silüetinin daha ayrıntılı hâli
 - APK boyutunu küçültme (doku sıkıştırma)

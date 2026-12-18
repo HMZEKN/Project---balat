@@ -261,6 +261,16 @@ func _run() -> void:
 	var hud := Hud.new()
 	add_child(hud)
 	check("HUD oluşuyor", hud.minimap != null)
+	hud.size = Vector2(1600, 720)
+	hud._layout()
+	check("HUD'da FOTO düğmesi var", hud._buttons.has("photo"))
+	hud.enter_photo()
+	check("Fotoğraf modu: arayüz gizli, çek/filtre/yakınlaştır düğmeleri var",
+		hud.photo_mode and not hud.minimap.visible and hud._buttons.has("shutter") and hud._buttons.has("filter") and hud._buttons.has("zin"))
+	hud.set_filter(2)
+	check("Fotoğraf modu: filtre değişiyor (Sepya)", hud._filter_rect.visible and hud._buttons["filter"]["label"] == "Sepya")
+	hud.exit_photo()
+	check("Fotoğraf modundan çıkılıyor", not hud.photo_mode and hud.minimap.visible and hud._buttons.has("pause") and not hud._filter_rect.visible)
 
 	# sesler: tüm dosyalar yükleniyor, döngüler dönüyor, konumlu sesler yerleşiyor
 	var audio := AudioManager.new()

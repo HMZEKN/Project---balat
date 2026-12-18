@@ -1,6 +1,6 @@
 # Test Raporu
 
-Son güncelleme: 18 Aralık 2026, sürüm v1.0.7 adayı.
+Son güncelleme: 18 Aralık 2026, sürüm v1.0.12 (fotoğraf modu bir sonraki derlemede).
 
 ## Önce dürüst kısım
 
@@ -11,7 +11,7 @@ Son güncelleme: 18 Aralık 2026, sürüm v1.0.7 adayı.
 
 ## Otomatik testler
 
-`tests/test_runner.gd`, her derlemede başsız (headless) Godot ile çalışır. Biri bile kalırsa derleme durur ve Release çıkmaz. Son çalıştırmada **36 testin 36'sı geçti.**
+`tests/test_runner.gd`, her derlemede başsız (headless) Godot ile çalışır. Biri bile kalırsa derleme durur ve Release çıkmaz. v1.0.12 derlemesinde **47 testin 47'si geçti.** Fotoğraf modu için 4 test daha eklendi.
 
 | Alan | Test | Sonuç |
 |---|---|---|
@@ -31,6 +31,10 @@ Son güncelleme: 18 Aralık 2026, sürüm v1.0.7 adayı.
 | Zaman | 15 dakika = 12 oyun saati (gün 30 dakika) | Geçti |
 | Hava | 5 hava durumu var, gece/gündüz geçişi, yağmurda zemin ıslanıyor | Geçti |
 | Arayüz | Ayarlar diske kaydediliyor, menüler ve HUD oluşuyor | Geçti |
+| Canlılar | 19 araç, 11 kedi, 27 güvercin; güvercin yaklaşınca sürüyle kaçıyor | Geçti |
+| Park | Park kurulu, merdivenden terasa yürüyerek çıkılıyor | Geçti |
+| Ses | Tüm ses dosyaları yükleniyor, döngüler dönüyor, 19 konumlu ses, ayak sesi | Geçti |
+| Fotoğraf modu | Açılıyor, arayüz gizleniyor, filtre değişiyor, kapanıyor | Yeni |
 
 ## Ekran görüntüleri
 
@@ -55,7 +59,7 @@ Bu görüntülerle bulunan ve düzeltilen hatalar:
 
 - Sesler sentezle üretildi; CI sunucusunda ses çıkışı olmadığı için kulakla dinlenmedi, yalnızca yüklenip çaldığı test edildi
 - Ara sokak yok (merdiven şimdilik parkta)
-- Fotoğraf modu yok
+- Fotoğraf modu fotoğrafları uygulamanın kendi klasörüne kaydeder, telefon galerisinde görünmez
 - Arka plandaki evler basit kutular; uzaktan bakmak için yapıldı
 - Haritanın batı ucunda arka plan sert bitiyor, sis kısmen saklıyor
 - APK 110 MB (dokular sıkıştırılmadan)
