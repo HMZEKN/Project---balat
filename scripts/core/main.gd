@@ -97,14 +97,14 @@ func _build_ui() -> void:
 	ml.add_child(menus)
 	# yükleme ekranı
 	_loading = Control.new()
-	_loading.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_loading.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_loading.theme = ThemeFactory.make()
 	var bg := ColorRect.new()
 	bg.color = Color(0.05, 0.05, 0.06, 1)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_loading.add_child(bg)
 	var v := VBoxContainer.new()
-	v.set_anchors_preset(Control.PRESET_CENTER)
+	v.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	v.custom_minimum_size = Vector2(640, 0)
 	v.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	v.grow_vertical = Control.GROW_DIRECTION_BOTH
@@ -267,9 +267,9 @@ func _run_shots() -> void:
 		["03_street_uphill", 10.0, 1, Vector3(1.2, 0, 22), Vector3(0, 0, -20), "street"],
 		["04_square", 16.0, 1, Vector3(9, 0.15, 42.5), Vector3(-12, 2.2, 35), "ground"],
 		["05_coast", 16.5, 1, Vector3(-6, 0.15, 60), Vector3(38, 1.5, 76), "ground"],
-		["06_pier_view", 11.0, 0, Vector3(38, 2.0, 90), Vector3(0, 8, 20), "abs"],
+		["06_pier_view", 11.0, 0, Vector3(45.3, 2.0, 71), Vector3(0, 7, 25), "abs"],
 		["07_aerial", 15.5, 1, Vector3(70, 48, 120), Vector3(0, 0, 0), "abs"],
-		["08_sunset_coast", 18.1, 1, Vector3(20, 0.15, 59), Vector3(-60, 3, 70), "ground"],
+		["08_sunset_coast", 17.7, 1, Vector3(20, 0.15, 59), Vector3(-60, 3, 70), "ground"],
 		["09_night_street", 21.5, 0, sp + eye, sp + eye + Vector3(0, -0.6, 10), ""],
 		["10_night_coast", 21.5, 0, Vector3(-6, 0.15, 60), Vector3(38, 1.5, 76), "ground"],
 		["11_rain_street", 13.0, 3, Vector3(1.2, 0, 22), Vector3(0, 0, -20), "street"],

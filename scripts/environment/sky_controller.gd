@@ -204,9 +204,9 @@ func update_now() -> void:
 	_orient(moon, md)
 
 	var e := sd.y
-	night_factor = clampf(1.0 - smoothstep(-0.14, 0.06, e), 0.0, 1.0)
-	var day := smoothstep(0.0, 0.35, e)
-	var golden := smoothstep(-0.05, 0.08, e) * (1.0 - smoothstep(0.1, 0.32, e))
+	night_factor = clampf(1.0 - smoothstep(-0.2, -0.02, e), 0.0, 1.0)
+	var day := smoothstep(0.02, 0.35, e)
+	var golden := smoothstep(-0.12, 0.02, e) * (1.0 - smoothstep(0.12, 0.35, e))
 	var cover := _cover
 	var dark: float = lerpf(0.0, WEATHER[WeatherState.kind]["dark"], 1.0)
 
@@ -218,9 +218,9 @@ func update_now() -> void:
 	var z_night := Color(0.012, 0.02, 0.045)
 	var h_night := Color(0.04, 0.06, 0.1)
 	var zen := z_night.lerp(z_day, day).lerp(z_gold, golden * 0.7)
-	var hor := h_night.lerp(h_day, smoothstep(-0.12, 0.3, e)).lerp(h_gold, golden)
+	var hor := h_night.lerp(h_day, smoothstep(-0.2, 0.25, e)).lerp(h_gold, golden)
 	# bulutlu: renkler griye kayar
-	var grey := Color(0.5, 0.53, 0.56) * (0.15 + 0.85 * smoothstep(-0.12, 0.3, e))
+	var grey := Color(0.5, 0.53, 0.56) * (0.12 + 0.88 * smoothstep(-0.2, 0.25, e))
 	zen = zen.lerp(grey * 0.85, cover * 0.75)
 	hor = hor.lerp(grey, cover * 0.65)
 	sky_mat.set_shader_parameter("zenith_color", zen)
@@ -231,9 +231,9 @@ func update_now() -> void:
 	sky_mat.set_shader_parameter("cloud_cover", cover)
 	sky_mat.set_shader_parameter("cloud_dark", dark)
 	var lit := Color(1.0, 0.98, 0.95).lerp(Color(1.0, 0.72, 0.55), golden)
-	lit = lit * (0.08 + 0.92 * smoothstep(-0.12, 0.2, e))
+	lit = lit * (0.08 + 0.92 * smoothstep(-0.2, 0.12, e))
 	sky_mat.set_shader_parameter("cloud_lit", lit.lerp(lit * 0.7, dark))
-	sky_mat.set_shader_parameter("cloud_shadow", (Color(0.5, 0.55, 0.64) * (0.06 + 0.94 * smoothstep(-0.12, 0.2, e))).lerp(Color(0.22, 0.24, 0.27), dark))
+	sky_mat.set_shader_parameter("cloud_shadow", (Color(0.5, 0.55, 0.64) * (0.06 + 0.94 * smoothstep(-0.2, 0.12, e))).lerp(Color(0.22, 0.24, 0.27), dark))
 	sky_mat.set_shader_parameter("cloud_speed", 0.003 + WeatherState.kind * 0.0012)
 
 	# güneş ışığı
@@ -246,11 +246,11 @@ func update_now() -> void:
 	moon.light_energy = night_factor * lerpf(0.12, 0.03, cover)
 
 	# ortam
-	env.ambient_light_energy = lerpf(0.28, 1.0, smoothstep(-0.15, 0.25, e)) * lerpf(1.0, 0.85, cover)
-	env.background_energy_multiplier = lerpf(0.6, 1.0, smoothstep(-0.15, 0.2, e))
+	env.ambient_light_energy = lerpf(0.25, 1.0, smoothstep(-0.2, 0.2, e)) * lerpf(1.0, 0.85, cover)
+	env.background_energy_multiplier = lerpf(0.6, 1.0, smoothstep(-0.2, 0.15, e))
 	var fog_base := Color(0.7, 0.76, 0.84).lerp(Color(0.95, 0.68, 0.5), golden * 0.6)
 	fog_base = fog_base.lerp(Color(0.62, 0.65, 0.68), cover * 0.7)
-	fog_base = fog_base * (0.06 + 0.94 * smoothstep(-0.14, 0.25, e))
+	fog_base = fog_base * (0.06 + 0.94 * smoothstep(-0.2, 0.2, e))
 	env.fog_light_color = fog_base
 	env.fog_density = lerpf(0.0018, 0.004, cover) + _fog * 0.03
 	env.fog_sky_affect = lerpf(0.2, 0.9, _fog)

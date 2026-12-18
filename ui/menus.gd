@@ -15,7 +15,7 @@ var in_game := false
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = ThemeFactory.make()
 	_build_title()
 	_screens["main"] = _screen_main()
@@ -74,17 +74,14 @@ func _first_button(n: Node) -> Button:
 func _panel(anchor_left: bool, width := 560.0) -> VBoxContainer:
 	var p := PanelContainer.new()
 	if anchor_left:
-		p.anchor_left = 0.0
-		p.anchor_right = 0.0
-		p.anchor_top = 0.5
-		p.anchor_bottom = 0.5
+		p.set_anchors_and_offsets_preset(Control.PRESET_CENTER_LEFT)
 		p.offset_left = 70
 		p.offset_right = 70 + width
-		p.offset_top = -170
-		p.offset_bottom = 330
+		p.offset_top = 70
+		p.offset_bottom = 70
 		p.grow_vertical = Control.GROW_DIRECTION_BOTH
 	else:
-		p.set_anchors_preset(Control.PRESET_CENTER)
+		p.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 		p.custom_minimum_size = Vector2(width, 0)
 		p.grow_horizontal = Control.GROW_DIRECTION_BOTH
 		p.grow_vertical = Control.GROW_DIRECTION_BOTH
