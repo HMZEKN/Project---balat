@@ -226,8 +226,8 @@ func _run() -> void:
 	check("Park merdiveninden terasa çıkılıyor", pl.global_position.y > ParkBuilder.TERRACE_Y - 0.25 and pl.global_position.z < ParkBuilder.Z_WALL,
 		"y %.2f -> %.2f, z %.2f" % [y_foot, pl.global_position.y, pl.global_position.z])
 	# ara sokaklar: kayıtlı; ana caddeden merdivenli sokağa girilip sahanlığa çıkılıyor
-	check("Ara sokaklar kurulu (BLT-ST-02, BLT-ST-03)", not Registry.get_entry("BLT-ST-02").is_empty() and not Registry.get_entry("BLT-ST-03").is_empty())
-	var af: Dictionary = builder.alleys._frames["BLT-ST-03"]
+	check("Ara sokaklar kurulu (BLT-ST-03, BLT-ST-04)", not Registry.get_entry("BLT-ST-03").is_empty() and not Registry.get_entry("BLT-ST-04").is_empty())
+	var af: Dictionary = builder.alleys._frames["BLT-ST-04"]
 	var au: Vector3 = af["u"]
 	var a_start := builder.alleys._world(af, 0.0, 0.0)
 	pl.global_position = Vector3(a_start.x, builder.walk_height(a_start.x, a_start.z) + 0.3, a_start.z)

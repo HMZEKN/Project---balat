@@ -2,6 +2,7 @@
 
 ## Geliştiriliyor
 - Ara sokaklar: Çeşme Sokağı (doğuda, Osmanlı duvar çeşmesiyle biten çıkmaz) ve Merdivenli Sokak (batıda, 12 basamakla bir sahanlığa çıkar). İkisinde de Arnavut kaldırımı, bahçe duvarları, kapılar, saksılar, kablolar, çamaşır ipleri, gece yanan lambalar ve mavi sokak levhası var; mini haritada görünüyor
+- Parktaki çınarların tepesi artık yuvarlak kümeler değil: yaprak dokulu kartlardan oluşuyor ve rüzgârda hafifçe salınıyor
 
 ## v1.0.13
 - Fotoğraf modu: HUD'daki FOTO düğmesi arayüzü gizler; ÇEK ile ekran görüntüsü kaydedilir, 5 filtre (Normal, Siyah-Beyaz, Sepya, Sıcak, Soğuk) ve yakınlaştırma (+/−) var. Fotoğraflar uygulamanın kendi klasörüne (user://photos) kaydedilir; telefonun galerisine otomatik düşmez

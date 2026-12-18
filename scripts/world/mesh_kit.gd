@@ -271,6 +271,30 @@ func _sphere_quad(key: String, a: Vector3, b: Vector3, cc: Vector3, d: Vector3, 
 
 
 ## Malzeme kütüphanesi ile ArrayMesh oluşturur.
+## Yaprak kartları: bir elipsoidin kabuğuna rastgele yönlü kare kartlar (alfa dokulu taç için)
+func leaf_cards(key: String, center: Vector3, radii: Vector3, n: int, size: float, rng: RandomNumberGenerator) -> void:
+	for i in n:
+		var d := Vector3(rng.randf_range(-1, 1), rng.randf_range(-0.7, 1), rng.randf_range(-1, 1))
+		if d.length() < 0.05:
+			d = Vector3.UP
+		d = d.normalized()
+		var r := pow(rng.randf(), 0.35)
+		var p := center + Vector3(d.x * radii.x, d.y * radii.y, d.z * radii.z) * r
+		var nrm := Vector3(rng.randf_range(-1, 1), rng.randf_range(-0.3, 1), rng.randf_range(-1, 1)).normalized()
+		nrm = (nrm + d * 0.8).normalized()
+		var t := nrm.cross(Vector3.UP if absf(nrm.y) < 0.95 else Vector3.RIGHT).normalized()
+		var b := nrm.cross(t)
+		var rot := rng.randf() * TAU
+		var tt := t * cos(rot) + b * sin(rot)
+		var bb := nrm.cross(tt)
+		var hs := size * rng.randf_range(0.75, 1.25) * 0.5
+		var p0 := p - tt * hs - bb * hs
+		var p1 := p + tt * hs - bb * hs
+		var p2 := p + tt * hs + bb * hs
+		var p3 := p - tt * hs + bb * hs
+		quad(key, p0, p1, p2, p3, [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)])
+
+
 func commit(lib) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	for key in _s:

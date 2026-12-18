@@ -13,8 +13,8 @@ const STEP_D := 0.4
 ## Sokak, ortasındaki noktada ana yokuşa dik doğrultuda gider; geometri yerel eksende kurulur:
 ## yerel x = cepheden dışarı (sokak boyunca), yerel z = sokak genişliği.
 const ALLEYS := [
-	{"id": "BLT-ST-02", "name": "Çeşme Sokağı", "side": 1.0, "za": -13.8, "zb": -10.2, "length": 22.0, "kind": "fountain"},
-	{"id": "BLT-ST-03", "name": "Merdivenli Sokak", "side": -1.0, "za": -47.0, "zb": -43.4, "length": 21.0, "kind": "stairs", "steps": 12},
+	{"id": "BLT-ST-03", "name": "Çeşme Sokağı", "side": 1.0, "za": -13.8, "zb": -10.2, "length": 22.0, "kind": "fountain"},
+	{"id": "BLT-ST-04", "name": "Merdivenli Sokak", "side": -1.0, "za": -47.0, "zb": -43.4, "length": 21.0, "kind": "stairs", "steps": 12},
 ]
 const INSET := 0.08   # yan duvarlar komşu bina yüzüne binmesin
 
@@ -352,7 +352,7 @@ func _fountain(node: Node3D, k: MeshKit, p: Vector3) -> void:
 	ins.rotation.y = PI * 0.5 if dir_x > 0.0 else -PI * 0.5
 	ins.visibility_range_end = 25.0
 	node.add_child(ins)
-	Registry.register("BLT-ST-02-CESME", "fountain", node, {"name": "Çeşme"})
+	Registry.register("BLT-ST-03-CESME", "fountain", node, {"name": "Çeşme"})
 
 
 func _lamp(node: Node3D, p: Vector3, dirz: float, a: Dictionary) -> void:

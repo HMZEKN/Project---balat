@@ -31,6 +31,7 @@ CC0 lisansı atıf istemez; yine de yazarlar burada anılmıştır.
 - Tüm binalar, cumbalar, dükkanlar, sokak eşyaları, tekneler, vapur, martılar, ağaçlar ve arka plan evleri kodla üretilir (`scripts/world/`).
 - Gökyüzü, su, cephe, pencere, lamba, ıslak zemin ve uzak ışık shader'ları elle yazıldı (`shaders/`).
 - Tüm sesler (rüzgâr, deniz, yağmur, şehir uğultusu, martı, vapur düdüğü, ayak sesleri, çay kaşığı, makas, kedi, güvercin) `tools/make_sounds.py` ile sayısal sentezle üretildi (`assets/sounds/`). Kayıt ya da dış ses dosyası kullanılmadı. CC0 olarak verilir.
+- Yaprak kümesi dokusu (`assets/textures/foliage/leaf_cluster.png`) `tools/make_foliage.py` ile kodla çizildi. Dış görsel kullanılmadı. CC0 olarak verilir.
 - Uygulama ikonu (`icon.svg`) projede çizildi.
 - Tabelalar, menü ve HUD metinleri Godot'un yerleşik yazı tipiyle çizilir.
 

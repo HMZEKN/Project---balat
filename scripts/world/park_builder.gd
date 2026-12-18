@@ -385,13 +385,19 @@ func _plane_tree(k: MeshKit, p: Vector3, rng: RandomNumberGenerator, scale: floa
 		var tip := p + Vector3(cos(a) * 1.8 * scale, h + rng.randf_range(1.2, 2.2) * scale, sin(a) * 1.8 * scale)
 		k.cylinder("bark", p + Vector3(0, h * 0.8, 0), tip, 0.16 * scale, 6, null, false, 0.07 * scale)
 		tops.append(tip)
-	# taç: üst üste binen yaprak kümeleri
+	# taç: içte koyu yaprak kütlesi, dışta alfa dokulu yaprak kartları
 	var g := rng.randf_range(0.85, 1.1)
+	var seed_a := rng.randf()
 	for t in tops:
-		k.color = Color(0.32 * g, 0.48 * g, 0.2 * g, rng.randf())
-		k.sphere("leaves", t, Vector3(2.3, 1.7, 2.3) * scale * rng.randf_range(0.85, 1.15), 9, 6)
-	k.color = Color(0.36 * g, 0.52 * g, 0.22 * g, rng.randf())
-	k.sphere("leaves", p + Vector3(0, h + 2.6 * scale, 0), Vector3(3.0, 2.1, 3.0) * scale, 10, 6)
+		k.color = Color(0.17 * g, 0.27 * g, 0.1 * g, seed_a)
+		k.sphere("leaves", t, Vector3(1.55, 1.15, 1.55) * scale, 8, 5)
+		k.color = Color(0.82 * g, 0.9 * g, 0.72 * g, seed_a)
+		k.leaf_cards("foliage", t, Vector3(2.4, 1.8, 2.4) * scale, 34, 1.5 * scale, rng)
+	var crown := p + Vector3(0, h + 2.6 * scale, 0)
+	k.color = Color(0.18 * g, 0.28 * g, 0.1 * g, seed_a)
+	k.sphere("leaves", crown, Vector3(2.1, 1.5, 2.1) * scale, 9, 5)
+	k.color = Color(0.88 * g, 0.95 * g, 0.75 * g, seed_a)
+	k.leaf_cards("foliage", crown, Vector3(3.1, 2.2, 3.1) * scale, 46, 1.7 * scale, rng)
 
 
 func _trees(root: Node3D, rng: RandomNumberGenerator) -> void:

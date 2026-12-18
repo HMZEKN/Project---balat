@@ -19,7 +19,7 @@ const TILES := {
 	"frame": 0.8, "stone": 1.6, "roof": 1.8, "metal": 1.0, "zinc": 1.0, "concrete": 2.0,
 	"curb": 1.0, "cobble": 1.8, "fabric": 1.2, "plastic": 1.0, "dark": 1.0, "sign": 1.0,
 	"stone_step": 1.2, "lamp": 1.0, "bark": 1.5, "leaves": 1.0, "rubber": 1.0, "chrome": 1.0,
-	"car_paint": 1.0, "glass_car": 1.0, "terracotta": 0.6, "fur": 1.0,
+	"car_paint": 1.0, "glass_car": 1.0, "terracotta": 0.6, "fur": 1.0, "foliage": 1.0,
 }
 
 
@@ -226,6 +226,11 @@ func get_material(key: String) -> Material:
 			var fw := ShaderMaterial.new()
 			fw.shader = _shader("res://shaders/far_window.gdshader")
 			m = fw
+		"foliage":
+			var fo := ShaderMaterial.new()
+			fo.shader = _shader("res://shaders/foliage.gdshader")
+			fo.set_shader_parameter("leaf_tex", load("res://assets/textures/foliage/leaf_cluster.png"))
+			m = fo
 		"lamp":
 			var l := ShaderMaterial.new()
 			l.shader = _shader("res://shaders/lamp.gdshader")

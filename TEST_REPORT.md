@@ -60,7 +60,7 @@ Bu görüntülerle bulunan ve düzeltilen hatalar:
 
 - Sesler sentezle üretildi; CI sunucusunda ses çıkışı olmadığı için kulakla dinlenmedi, yalnızca yüklenip çaldığı test edildi
 - Yalnızca iki ara sokak var
-- Parktaki ağaç tepeleri hâlâ yuvarlak kümeler; daha ayrıntılı olmalı
+- Arka plandaki uzak ağaçlar hâlâ basit yuvarlak kümeler
 - Fotoğraf modu fotoğrafları uygulamanın kendi klasörüne kaydeder, telefon galerisinde görünmez
 - Arka plandaki evler basit kutular; uzaktan bakmak için yapıldı
 - Haritanın batı ucunda arka plan sert bitiyor, sis kısmen saklıyor

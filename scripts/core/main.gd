@@ -301,9 +301,9 @@ func _run_shots() -> void:
 		["16_plaza_life", 10.5, 1, Vector3(10, 0.15, 41), Vector3(-4, 0.4, 37.5), "ground"],
 		["17_photo_mode", 16.8, 1, Vector3.ZERO, Vector3.ZERO, "photo"],
 		# ara sokaklar: konum ve bakış sokağın yerel ekseninde (x boyunca, z yanlara)
-		["18_alley_stairs", 15.5, 1, Vector3(1.0, 0, -0.6), Vector3(16.0, 2.4, 0.3), "alley:BLT-ST-03"],
-		["19_alley_fountain", 11.5, 0, Vector3(2.0, 0, 0.5), Vector3(22.0, 1.0, -0.2), "alley:BLT-ST-02"],
-		["20_alley_night", 21.8, 0, Vector3(6.0, 0, 0.6), Vector3(22.0, 1.4, -0.3), "alley:BLT-ST-02"],
+		["18_alley_stairs", 15.5, 1, Vector3(1.0, 0, -0.6), Vector3(16.0, 2.4, 0.3), "alley:BLT-ST-04"],
+		["19_alley_fountain", 11.5, 0, Vector3(2.0, 0, 0.5), Vector3(22.0, 1.0, -0.2), "alley:BLT-ST-03"],
+		["20_alley_night", 21.8, 0, Vector3(6.0, 0, 0.6), Vector3(22.0, 1.4, -0.3), "alley:BLT-ST-03"],
 	]
 	for s in list:
 		var name: String = s[0]
