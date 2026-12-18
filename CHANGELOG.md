@@ -1,6 +1,6 @@
 # Değişiklikler
 
-## Geliştiriliyor
+## v1.0.16
 - Ara sokaklar: Çeşme Sokağı (doğuda, Osmanlı duvar çeşmesiyle biten çıkmaz) ve Merdivenli Sokak (batıda, 12 basamakla bir sahanlığa çıkar). İkisinde de Arnavut kaldırımı, bahçe duvarları, kapılar, saksılar, kablolar, çamaşır ipleri, gece yanan lambalar ve mavi sokak levhası var; mini haritada görünüyor
 - Parktaki çınarların tepesi artık yuvarlak kümeler değil: yaprak dokulu kartlardan oluşuyor ve rüzgârda hafifçe salınıyor
 - Ara sokak duvarları artık renkli ev arkaları: panjurlu pencereler, zemin katta demir parmaklıklar
