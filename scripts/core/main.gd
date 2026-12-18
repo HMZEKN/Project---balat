@@ -232,6 +232,13 @@ func _to_main_menu() -> void:
 	menus.show_screen("main")
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	# masaüstünde Esc ile duraklat
+	var k := event as InputEventKey
+	if k and k.pressed and not k.echo and k.keycode == KEY_ESCAPE and _playing and not get_tree().paused:
+		_pause()
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		if _playing and not get_tree().paused:
