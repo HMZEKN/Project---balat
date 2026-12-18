@@ -207,6 +207,24 @@ func _run() -> void:
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	check("Düşünce başlangıca dönüyor", pl.global_position.distance_to(builder.spawn.origin) < 1.0)
+	# park: kayıtlı, merdivenden terasa çıkılabiliyor
+	check("Park kurulu (BLT-PARK-01)", not Registry.get_entry("BLT-PARK-01").is_empty())
+	var pk := builder.park
+	var foot_z := ParkBuilder.Z_WALL + pk._step_count(ParkBuilder.STAIR_X) * ParkBuilder.STEP_D + 1.5
+	pl.global_position = Vector3(ParkBuilder.STAIR_X, builder.walk_height(ParkBuilder.STAIR_X, foot_z) + 0.3, foot_z)
+	pl.velocity = Vector3.ZERO
+	pl.yaw = 0.0
+	pl.rotation = Vector3.ZERO
+	pl.crouching = false
+	for i in 20:
+		await get_tree().physics_frame
+	var y_foot := pl.global_position.y
+	pl.move_input = Vector2(0, 1)
+	for i in 270:
+		await get_tree().physics_frame
+	pl.move_input = Vector2.ZERO
+	check("Park merdiveninden terasa çıkılıyor", pl.global_position.y > ParkBuilder.TERRACE_Y - 0.25 and pl.global_position.z < ParkBuilder.Z_WALL,
+		"y %.2f -> %.2f, z %.2f" % [y_foot, pl.global_position.y, pl.global_position.z])
 
 	# --- saat, hava, ayarlar
 	GameClock.set_paused(false)
@@ -248,18 +266,18 @@ func _run() -> void:
 	var audio := AudioManager.new()
 	audio.sky = sky
 	add_child(audio)
-	var missing: Array[String] = []
+	var snd_missing: Array[String] = []
 	var not_loop: Array[String] = []
 	for sname: String in ["wind_loop", "sea_loop", "rain_loop", "city_loop", "night_loop", "gull_1", "gull_2", "gull_3",
 			"ferry_horn", "step_stone_1", "step_stone_4", "step_wood_1", "tea_clink_1", "scissors_1", "cat_meow_1", "pigeon_coo", "wings_flap"]:
 		var st := audio.stream(sname)
 		if st == null:
-			missing.append(sname)
+			snd_missing.append(sname)
 		elif sname.ends_with("_loop"):
 			var w := st as AudioStreamWAV
 			if w and w.loop_mode == AudioStreamWAV.LOOP_DISABLED:
 				not_loop.append(sname)
-	check("Ses dosyaları yükleniyor", missing.is_empty(), str(missing))
+	check("Ses dosyaları yükleniyor", snd_missing.is_empty(), str(snd_missing))
 	check("Ortam sesleri döngüde", not_loop.is_empty(), str(not_loop))
 	audio.player = pl
 	audio.setup_world(root, builder.animated)

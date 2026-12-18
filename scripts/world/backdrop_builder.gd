@@ -30,6 +30,9 @@ func _excluded(x: float, z: float, r: float) -> bool:
 	# yokuş, yanındaki parseller ve meydan sıraları
 	if x > -31.0 - r and x < 31.0 + r and z > -86.0 - r and z < 46.0:
 		return true
+	# park
+	if x > 70.0 - r and x < 124.0 + r and z > 16.0 - r and z < 46.0:
+		return true
 	# sahil sıraları
 	if x > -75.0 - r and x < 75.0 + r and z > 31.0 - r and z < 46.0:
 		return true
@@ -45,7 +48,7 @@ func build(parent: Node3D, rng: RandomNumberGenerator) -> void:
 	var trees := _kit()
 	# kıyı yolu boyunca, oynanabilir alanın dışındaki sıralar (Haliç'e bakar)
 	for side: float in [-1.0, 1.0]:
-		var x := 76.0
+		var x := 76.0 if side < 0.0 else 122.0
 		while x < 200.0:
 			var w := rng.randf_range(6.0, 9.0)
 			var cx := side * (x + w * 0.5)

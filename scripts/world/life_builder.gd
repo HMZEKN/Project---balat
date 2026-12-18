@@ -390,7 +390,10 @@ func _build_cats(root: Node3D, rng: RandomNumberGenerator) -> void:
 	spots.append([Vector3(-20.0, 0, 44.9), 1.2])
 	spots.append([Vector3(12.0, 0, 57.0), 2.4])
 	spots.append([Vector3(38.5, 0, 72.0), -1.0])
-	var poses := ["sit", "loaf", "stand", "sit", "loaf", "sit", "stand", "loaf"]
+	# parkta: terasta ve havuz yanında
+	spots.append([Vector3(84.0, 0, 25.6), 1.6])
+	spots.append([Vector3(94.6, 0, 39.6), 2.2])
+	var poses := ["sit", "loaf", "stand", "sit", "loaf", "sit", "stand", "loaf", "sit", "loaf"]
 	for i in spots.size():
 		var p: Vector3 = spots[i][0]
 		p.y = float(walk_height.call(p.x, p.z))
@@ -431,7 +434,7 @@ func _make_pigeon_meshes() -> void:
 
 func _build_pigeons(root: Node3D, rng: RandomNumberGenerator) -> void:
 	_make_pigeon_meshes()
-	var flocks := [[Vector3(4.0, 0, 37.0), 9], [Vector3(-14.0, 0, 58.5), 7], [Vector3(-8.0, 0, 18.0), 5]]
+	var flocks := [[Vector3(4.0, 0, 37.0), 9], [Vector3(-14.0, 0, 58.5), 7], [Vector3(-8.0, 0, 18.0), 5], [Vector3(91.0, 0, 39.8), 6]]
 	var idx := 1
 	for fi in flocks.size():
 		var c: Vector3 = flocks[fi][0]

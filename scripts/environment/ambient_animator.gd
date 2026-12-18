@@ -29,6 +29,10 @@ func _process(delta: float) -> void:
 			n.position.y = b["base_y"] + sin(_t * 1.1 + ph) * b["amp"]
 			n.rotation.z = sin(_t * 0.9 + ph * 1.3) * 0.035
 			n.rotation.x = sin(_t * 0.7 + ph) * 0.02
+		elif n.has_meta("swing"):
+			var sw: Dictionary = n.get_meta("swing")
+			var wind: float = float(SkyController.WEATHER[WeatherState.kind]["cover"])
+			n.rotation.z = sin(_t * 1.6 + float(sw["phase"])) * float(sw["amp"]) * (0.5 + wind)
 		elif n.has_meta("ferry"):
 			var f: Dictionary = n.get_meta("ferry")
 			n.position.x += f["speed"] * delta

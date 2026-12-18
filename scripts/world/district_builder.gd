@@ -13,6 +13,7 @@ var streets: StreetBuilder
 var coast: CoastBuilder
 var backdrop: BackdropBuilder
 var life: LifeBuilder
+var park: ParkBuilder
 var props: ShopProps
 var lamps: Array[Node3D] = []
 var animated: Array[Node3D] = []
@@ -29,12 +30,15 @@ func _init(l: MaterialLibrary, path: String) -> void:
 	streets = StreetBuilder.new(lib, terrain)
 	coast = CoastBuilder.new(lib, terrain)
 	backdrop = BackdropBuilder.new(lib, terrain)
+	park = ParkBuilder.new(lib, terrain, coast)
 	life = LifeBuilder.new(lib, terrain, walk_height)
 	props = ShopProps.new(lib, walk_height)
 
 
 ## Yürünebilir yüzey yüksekliği (kaldırım dahil) - sahne öğeleri yerleştirmek için
 func walk_height(x: float, z: float) -> float:
+	if park and ParkBuilder.contains(x, z):
+		return park.height(x, z)
 	if z >= 44.0 and z < 45.84:
 		return 0.15
 	if z >= 53.0:
@@ -116,6 +120,10 @@ func plan(parent: Node3D) -> void:
 		var brng := RandomNumberGenerator.new()
 		brng.seed = 777
 		backdrop.build(parent, brng))
+	_jobs.append(func():
+		var prng := RandomNumberGenerator.new()
+		prng.seed = 1923
+		park.build(parent, prng))
 	_jobs.append(func():
 		var lrng := RandomNumberGenerator.new()
 		lrng.seed = 2026
@@ -203,6 +211,8 @@ func plan(parent: Node3D) -> void:
 		lamps.append_array(coast.lamp_nodes)
 		animated.append_array(coast.animated)
 		animated.append_array(life.animated)
+		animated.append_array(park.animated)
+		lamps.append_array(park.lamp_nodes)
 		_bounds(parent)
 	)
 	# başlangıç: yokuşun ortası, Haliç'e doğru bakış
@@ -231,7 +241,9 @@ func _bounds(parent: Node3D) -> void:
 	body.name = "Bounds"
 	var walls := [
 		[Vector3(-72.6, 0, 52), Vector3(1, 30, 36)],
-		[Vector3(72.6, 0, 52), Vector3(1, 30, 36)],
+		[Vector3(120.3, 0, 45), Vector3(1, 30, 52)],    # doğu: parkın ve sahilin ucu
+		[Vector3(98, 0, 19.5), Vector3(46, 30, 1)],     # park kuzeyi (teras arkası)
+		[Vector3(73.9, 0, 31.65), Vector3(3.8, 30, 24.3)], # park batısı (son bina ile park arası)
 		[Vector3(38, 0, 93), Vector3(18, 20, 1)],
 		[Vector3(29.5, 0, 79), Vector3(1, 20, 28)],
 		[Vector3(46.5, 0, 79), Vector3(1, 20, 28)],

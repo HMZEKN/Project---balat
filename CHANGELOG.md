@@ -11,8 +11,11 @@
 - Ayarlar'a ses düzeyi ve ortam sesleri kaydırıcıları eklendi
 - Masaüstünde Esc ile duraklatma
 - Sahil yolunda park hâlinde 15'e yakın araba (biri sarı taksi, hepsinde 34 plakası), ana caddede 4 motosiklet; araçların çarpışma kutusu var
-- 9 sokak kedisi (oturan, yatan, ayakta; biri bir arabanın kaputunda uyuyor): kuyruk sallar, yaklaşınca başını çevirir, yanındayken miyavlar
-- 3 güvercin sürüsü (21 kuş): gagalar, dolaşır, yaklaşınca ya da koşarak gelince hep birlikte havalanır, sonra geri konar
+- 11 sokak kedisi (oturan, yatan, ayakta; biri bir arabanın kaputunda uyuyor): kuyruk sallar, yaklaşınca başını çevirir, yanındayken miyavlar
+- Balat Parkı: sahil yolunun doğu ucunda çimen, 14 çınar, süs havuzu ve çiçek tarhları, çocuk oyun alanı (salıncak, kaydırak, tahterevalli), banklar, lambalar, demir çit ve tabela
+- Parkın üstünde merdivenle çıkılan çay bahçesi terası: büfe, masalar, tabureler, Haliç'e bakan banklar
+- Oynanabilir alan doğuya, parka ve sahilin devamına kadar genişledi
+- 4 güvercin sürüsü (27 kuş): gagalar, dolaşır, yaklaşınca ya da koşarak gelince hep birlikte havalanır, sonra geri konar
 
 ## v1.0.6
 - Dokunmatik butonlar ve joystick görünmüyordu, düzeltildi (v1.0.5'te telefonda hareket edilemezdi)
@@ -25,7 +28,7 @@
 - 36 otomatik test
 
 ## Sırada
-- Park, ara sokaklar ve merdivenler
+- Ara sokaklar
 - Fotoğraf modu
 - Karşı kıyı silüetinin daha ayrıntılı hâli
 - APK boyutunu küçültme (doku sıkıştırma)

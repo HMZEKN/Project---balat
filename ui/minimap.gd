@@ -68,6 +68,7 @@ func _draw() -> void:
 	# sahil yolu ve meydan
 	_rect_world(Rect2(-120, 45.84, 240, 7.2), Color(0.32, 0.32, 0.34, 0.9))
 	_rect_world(Rect2(-16.5, 31.5, 33, 12.5), Color(0.55, 0.5, 0.42, 0.9))
+	_rect_world(Rect2(76, 20, 44, 23.8), Color(0.3, 0.5, 0.28, 0.9))
 	_rect_world(Rect2(30, 66, 16, 26), Color(0.5, 0.4, 0.3, 0.9))
 	if street_line.size() > 1:
 		var pl := PackedVector2Array()
