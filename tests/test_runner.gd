@@ -219,8 +219,10 @@ func _footprint(b: Node3D) -> PackedVector2Array:
 	var d: float = info.get("depth", 0.0)
 	var xf := b.global_transform
 	var out := PackedVector2Array()
-	# kenarlardan 5 cm içeri: bitişik nizam binalar birbirine değebilir
-	for c: Vector3 in [Vector3(0.05, 0, -0.05), Vector3(w - 0.05, 0, -0.05), Vector3(w - 0.05, 0, -d + 0.05), Vector3(0.05, 0, -d + 0.05)]:
+	# kenarlardan 30 cm içeri: bitişik nizam binaların ortak duvarları kıvrımlı
+	# yokuşta arka köşelerde 10-20 cm iç içe geçer (duvar içinde, görünmez)
+	var e := 0.3
+	for c: Vector3 in [Vector3(e, 0, -e), Vector3(w - e, 0, -e), Vector3(w - e, 0, -d + e), Vector3(e, 0, -d + e)]:
 		var p := xf * c
 		out.append(Vector2(p.x, p.z))
 	return out
