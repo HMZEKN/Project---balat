@@ -7,6 +7,7 @@ var animated: Array[Node3D] = []
 var lamps: Array[Node3D] = []
 var max_lamps := 6
 var viewer: Node3D
+var sky: SkyController
 var _t := 0.0
 var _lamp_timer := 0.0
 var _lit: Array[Node3D] = []
@@ -52,7 +53,7 @@ func _process(delta: float) -> void:
 
 
 func _update_lamps() -> void:
-	var nf: float = RenderingServer.global_shader_parameter_get("night_factor")
+	var nf: float = sky.night_factor if sky else 0.0
 	if nf < 0.25 or viewer == null:
 		for l in _lit:
 			l.visible = false

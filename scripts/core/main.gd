@@ -59,6 +59,7 @@ func _ready() -> void:
 	_total_jobs = maxi(1, builder.job_count())
 	animator = AmbientAnimator.new()
 	animator.name = "Animator"
+	animator.sky = sky
 	add_child(animator)
 	graphics = GraphicsManager.new()
 	graphics.name = "Graphics"

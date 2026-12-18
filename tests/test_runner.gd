@@ -89,6 +89,8 @@ func _run() -> void:
 	check("Her binada çarpışma kutusu var", no_col == 0, "%d eksik" % no_col)
 	check("Her binada görünmezlik (occluder) var", no_occ == 0, "%d eksik" % no_occ)
 	check("Havada duran bina yok", floating == 0, "%d bina" % floating)
+	var overlaps := _overlaps(blist)
+	check("Üst üste binen bina yok", overlaps.is_empty(), str(overlaps.slice(0, 6)))
 	check("Bina çeşitliliği (stil x kat) en az 6", styles.size() >= 6, str(styles.keys()))
 
 	# tabelalar okunur Türkçe metin
@@ -191,7 +193,7 @@ func _run() -> void:
 	check("Gece/gündüz geçişi", nf_day < 0.05 and nf_night > 0.9, "gündüz %.2f gece %.2f" % [nf_day, nf_night])
 	WeatherState.set_kind(3)
 	sky.snap_weather()
-	check("Yağmurda zemin ıslanıyor", float(RenderingServer.global_shader_parameter_get("wetness")) > 0.9)
+	check("Yağmurda zemin ıslanıyor", sky._wet > 0.9, "%.2f" % sky._wet)
 	WeatherState.set_kind(1)
 	sky.snap_weather()
 
@@ -209,6 +211,31 @@ func _run() -> void:
 	var hud := Hud.new()
 	add_child(hud)
 	check("HUD oluşuyor", hud.minimap != null)
+
+
+func _footprint(b: Node3D) -> PackedVector2Array:
+	var info: Dictionary = b.get_meta("info", {})
+	var w: float = info.get("width", 0.0)
+	var d: float = info.get("depth", 0.0)
+	var xf := b.global_transform
+	var out := PackedVector2Array()
+	# kenarlardan 5 cm içeri: bitişik nizam binalar birbirine değebilir
+	for c: Vector3 in [Vector3(0.05, 0, -0.05), Vector3(w - 0.05, 0, -0.05), Vector3(w - 0.05, 0, -d + 0.05), Vector3(0.05, 0, -d + 0.05)]:
+		var p := xf * c
+		out.append(Vector2(p.x, p.z))
+	return out
+
+
+func _overlaps(blist: Array) -> Array:
+	var fps := []
+	for b in blist:
+		fps.append(_footprint(b))
+	var res := []
+	for i in fps.size():
+		for j in range(i + 1, fps.size()):
+			if not Geometry2D.intersect_polygons(fps[i], fps[j]).is_empty():
+				res.append("%s/%s" % [blist[i].name, blist[j].name])
+	return res
 
 
 func _collect_labels(n: Node, out: Array) -> void:

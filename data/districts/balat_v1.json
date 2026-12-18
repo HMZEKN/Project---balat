@@ -1,22 +1,194 @@
 {
-  "id": "BLT",
-  "name": "Balat",
-  "seed": 1453,
-  "streets": [
-    {"id": "BLT-ST-01", "name": "Kiremit Yokuşu", "z_top": -72.0, "z_bottom": 31.5}
-  ],
-  "businesses": [
-    {"id": "BLT-SHOP-01", "type": "kahvehane", "name": "ÇINARALTI KAHVEHANESİ", "color": [0.38, 0.12, 0.1], "awning": true, "awning_color": [0.55, 0.12, 0.1], "where": "plaza_w", "lot": 0},
-    {"id": "BLT-SHOP-02", "type": "bakkal", "name": "YILDIZ BAKKALİYE", "color": [0.12, 0.25, 0.45], "awning": true, "awning_color": [0.15, 0.35, 0.55], "where": "street_e", "lot": -2},
-    {"id": "BLT-SHOP-03", "type": "firin", "name": "TARİHİ BALAT TAŞ FIRINI", "color": [0.45, 0.25, 0.1], "where": "street_w", "lot": -2},
-    {"id": "BLT-SHOP-04", "type": "berber", "name": "BERBER HÜSEYİN", "color": [0.1, 0.1, 0.12], "where": "street_e", "lot": -4},
-    {"id": "BLT-SHOP-05", "type": "kuyumcu", "name": "ALTIN KUYUMCULUK", "color": [0.12, 0.1, 0.08], "text_color": [1.0, 0.82, 0.35], "where": "coast", "lot": 3},
-    {"id": "BLT-SHOP-06", "type": "telefoncu", "name": "ÖZGÜR İLETİŞİM", "color": [0.85, 0.35, 0.05], "where": "coast", "lot": 5},
-    {"id": "BLT-SHOP-07", "type": "eczane", "name": "HALİÇ ECZANESİ", "color": [0.75, 0.08, 0.08], "where": "coast", "lot": 6},
-    {"id": "BLT-SHOP-08", "type": "manav", "name": "BEREKET MANAV", "color": [0.15, 0.4, 0.15], "awning": true, "awning_color": [0.2, 0.45, 0.2], "where": "street_w", "lot": -4},
-    {"id": "BLT-SHOP-09", "type": "kasap", "name": "ŞEN KASAP", "color": [0.6, 0.1, 0.1], "where": "coast", "lot": 8},
-    {"id": "BLT-SHOP-10", "type": "cay_ocagi", "name": "DOSTLAR ÇAY OCAĞI", "color": [0.3, 0.18, 0.08], "where": "street_e", "lot": -7},
-    {"id": "BLT-SHOP-11", "type": "pastane", "name": "SARAY PASTANESİ", "color": [0.55, 0.35, 0.45], "awning": true, "awning_color": [0.85, 0.75, 0.75], "where": "plaza_e", "lot": 0},
-    {"id": "BLT-SHOP-12", "type": "lokanta", "name": "ANADOLU EV YEMEKLERİ", "color": [0.2, 0.3, 0.2], "awning": true, "awning_color": [0.75, 0.6, 0.2], "where": "coast_w", "lot": 2}
-  ]
+ "id": "BLT",
+ "name": "Balat",
+ "seed": 1453,
+ "streets": [
+  {
+   "id": "BLT-ST-01",
+   "name": "Kiremit Yokuşu",
+   "z_top": -72.0,
+   "z_bottom": 31.5
+  }
+ ],
+ "businesses": [
+  {
+   "id": "BLT-SHOP-01",
+   "type": "kahvehane",
+   "name": "ÇINARALTI KAHVEHANESİ",
+   "color": [
+    0.38,
+    0.12,
+    0.1
+   ],
+   "awning": true,
+   "awning_color": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "where": "plaza_w",
+   "lot": 0
+  },
+  {
+   "id": "BLT-SHOP-02",
+   "type": "bakkal",
+   "name": "YILDIZ BAKKALİYE",
+   "color": [
+    0.12,
+    0.25,
+    0.45
+   ],
+   "awning": true,
+   "awning_color": [
+    0.15,
+    0.35,
+    0.55
+   ],
+   "where": "street_e",
+   "lot": -2
+  },
+  {
+   "id": "BLT-SHOP-03",
+   "type": "firin",
+   "name": "TARİHİ BALAT TAŞ FIRINI",
+   "color": [
+    0.45,
+    0.25,
+    0.1
+   ],
+   "where": "street_w",
+   "lot": -2
+  },
+  {
+   "id": "BLT-SHOP-04",
+   "type": "berber",
+   "name": "BERBER HÜSEYİN",
+   "color": [
+    0.1,
+    0.1,
+    0.12
+   ],
+   "where": "street_e",
+   "lot": -4
+  },
+  {
+   "id": "BLT-SHOP-05",
+   "type": "kuyumcu",
+   "name": "ALTIN KUYUMCULUK",
+   "color": [
+    0.12,
+    0.1,
+    0.08
+   ],
+   "text_color": [
+    1.0,
+    0.82,
+    0.35
+   ],
+   "where": "coast",
+   "lot": 0
+  },
+  {
+   "id": "BLT-SHOP-06",
+   "type": "telefoncu",
+   "name": "ÖZGÜR İLETİŞİM",
+   "color": [
+    0.85,
+    0.35,
+    0.05
+   ],
+   "where": "coast",
+   "lot": 1
+  },
+  {
+   "id": "BLT-SHOP-07",
+   "type": "eczane",
+   "name": "HALİÇ ECZANESİ",
+   "color": [
+    0.75,
+    0.08,
+    0.08
+   ],
+   "where": "coast",
+   "lot": 3
+  },
+  {
+   "id": "BLT-SHOP-08",
+   "type": "manav",
+   "name": "BEREKET MANAV",
+   "color": [
+    0.15,
+    0.4,
+    0.15
+   ],
+   "awning": true,
+   "awning_color": [
+    0.2,
+    0.45,
+    0.2
+   ],
+   "where": "street_w",
+   "lot": -4
+  },
+  {
+   "id": "BLT-SHOP-09",
+   "type": "kasap",
+   "name": "ŞEN KASAP",
+   "color": [
+    0.6,
+    0.1,
+    0.1
+   ],
+   "where": "coast",
+   "lot": 4
+  },
+  {
+   "id": "BLT-SHOP-10",
+   "type": "cay_ocagi",
+   "name": "DOSTLAR ÇAY OCAĞI",
+   "color": [
+    0.3,
+    0.18,
+    0.08
+   ],
+   "where": "street_e",
+   "lot": -7
+  },
+  {
+   "id": "BLT-SHOP-11",
+   "type": "pastane",
+   "name": "SARAY PASTANESİ",
+   "color": [
+    0.55,
+    0.35,
+    0.45
+   ],
+   "awning": true,
+   "awning_color": [
+    0.85,
+    0.75,
+    0.75
+   ],
+   "where": "plaza_e",
+   "lot": 0
+  },
+  {
+   "id": "BLT-SHOP-12",
+   "type": "lokanta",
+   "name": "ANADOLU EV YEMEKLERİ",
+   "color": [
+    0.2,
+    0.3,
+    0.2
+   ],
+   "awning": true,
+   "awning_color": [
+    0.75,
+    0.6,
+    0.2
+   ],
+   "where": "coast_w",
+   "lot": 2
+  }
+ ]
 }

@@ -151,7 +151,7 @@ func plan(parent: Node3D) -> void:
 		pe[i]["depth"] = 12.0
 		groups.append(pe[i])
 	# sahil yolu sırası (Haliç'e bakar)
-	var ce := _line_lots(Vector3(16, 0, 44.0), Vector3(95, 0, 44.0), rng, 5.5, 8.5)
+	var ce := _line_lots(Vector3(28.5, 0, 44.0), Vector3(72, 0, 44.0), rng, 5.5, 8.0)
 	for i in ce.size():
 		ce[i]["where"] = "coast"
 		ce[i]["idx"] = i
@@ -159,7 +159,7 @@ func plan(parent: Node3D) -> void:
 		ce[i]["floors"] = rng.randi_range(3, 5)
 		ce[i]["depth"] = 10.0
 		groups.append(ce[i])
-	var cw := _line_lots(Vector3(-95, 0, 44.0), Vector3(-16, 0, 44.0), rng, 5.5, 8.5)
+	var cw := _line_lots(Vector3(-72, 0, 44.0), Vector3(-28.5, 0, 44.0), rng, 5.5, 8.0)
 	for i in cw.size():
 		cw[i]["where"] = "coast_w"
 		cw[i]["idx"] = cw.size() - 1 - i
@@ -217,8 +217,8 @@ func _bounds(parent: Node3D) -> void:
 	var body := StaticBody3D.new()
 	body.name = "Bounds"
 	var walls := [
-		[Vector3(-92, 0, 55), Vector3(1, 20, 30)],
-		[Vector3(92, 0, 55), Vector3(1, 20, 30)],
+		[Vector3(-72.6, 0, 52), Vector3(1, 30, 36)],
+		[Vector3(72.6, 0, 52), Vector3(1, 30, 36)],
 		[Vector3(38, 0, 93), Vector3(18, 20, 1)],
 		[Vector3(29.5, 0, 79), Vector3(1, 20, 28)],
 		[Vector3(46.5, 0, 79), Vector3(1, 20, 28)],
