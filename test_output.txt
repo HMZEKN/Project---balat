@@ -1,0 +1,67 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+=== PROJECT BALAT otomatik testler ===
+Godot 4.8-stable (official)
+GEÇTİ  Mahalle verisi okunuyor
+GEÇTİ  12 işletme tanımlı  (12)
+GEÇTİ  İstenen 12 işletme türü var  (eksik: [] / var: ["kahvehane", "bakkal", "firin", "berber", "kuyumcu", "telefoncu", "eczane", "manav", "kasap", "cay_ocagi", "pastane", "lokanta"])
+GEÇTİ  Mahalle hatasız kuruldu  (62 iş, 1189 ms (CI işlemcisinde))
+GEÇTİ  Eksik doku yok  ([])
+GEÇTİ  Bina sayısı 40-60 arası  (55)
+GEÇTİ  Her binanın kaydı var (benzersiz ID)  (55 kayıt / 55 bina)
+GEÇTİ  Tekrarlanan kimlik yok  (0)
+GEÇTİ  12 işletme dünyada yerleşik  (["BLT-SHOP-10", "BLT-SHOP-04", "BLT-SHOP-02", "BLT-SHOP-08", "BLT-SHOP-03", "BLT-SHOP-01", "BLT-SHOP-11", "BLT-SHOP-05", "BLT-SHOP-06", "BLT-SHOP-07", "BLT-SHOP-09", "BLT-SHOP-12"])
+GEÇTİ  Her binada çarpışma kutusu var  (0 eksik)
+GEÇTİ  Her binada görünmezlik (occluder) var  (0 eksik)
+GEÇTİ  Havada duran bina yok  (0 bina)
+GEÇTİ  Üst üste binen bina yok  ([])
+GEÇTİ  Bina çeşitliliği (stil x kat) en az 6  (["wood_2", "brick_3", "wood_3", "brick_4", "plaster_2", "plaster_4", "plaster_3", "wood_4", "wood_5", "plaster_5"])
+GEÇTİ  Tüm işletme tabelaları Türkçe adıyla var  ([])
+GEÇTİ  Sokak lambaları var  (35)
+GEÇTİ  Canlı öğeler (tekne, vapur, martı) var  (55)
+GEÇTİ  Park hâlinde araçlar var (en az 10)  (19)
+GEÇTİ  Kediler var (en az 6)  (11)
+GEÇTİ  Güvercinler var (en az 15)  (27)
+GEÇTİ  Güvercin yaklaşınca havalanıyor  (fly)
+GEÇTİ  Bütün sürü birlikte kalkıyor  (9 kuş)
+GEÇTİ  Kayıt var: BLT-ST-01
+GEÇTİ  Kayıt var: BLT-FERRY-01
+GEÇTİ  Geometri bütçesi (< 3.5M köşe)  (590962 köşe, 390 mesh, 1603 yüzey)
+GEÇTİ  Başlangıç noktasının altında zemin var  (mesafe 0.08 m)
+GEÇTİ  Oyuncu zemine oturuyor  (y=7.12)
+GEÇTİ  Yürüme hızı ~1.5 m/s  (2 sn'de 2.94 m)
+GEÇTİ  Koşma hızı ~5 m/s  (1 sn'de 4.67 m)
+GEÇTİ  Oyuncu yokuşta düşmüyor  (y=6.42)
+GEÇTİ  Zıplama çalışıyor  (0.85 m)
+GEÇTİ  Eğilme çalışıyor
+GEÇTİ  Kaldırıma çıkabiliyor  (x 2.15 -> kaldırım 1.95, yükseklik farkı 0.18)
+GEÇTİ  Düşünce başlangıca dönüyor
+GEÇTİ  Park kurulu (BLT-PARK-01)
+GEÇTİ  Park merdiveninden terasa çıkılıyor  (y 1.23 -> 2.62, z 23.71)
+GEÇTİ  Ara sokaklar kurulu (BLT-ST-03, BLT-ST-04)
+GEÇTİ  Merdivenli Sokak'tan sahanlığa çıkılıyor  (y 9.61 / sahanlık 9.59, sokakta 17.0 m)
+GEÇTİ  Gün 30 dakika: 15 dk = 12 saat  (12.000)
+GEÇTİ  5 hava durumu var
+GEÇTİ  Gece/gündüz geçişi  (gündüz 0.00 gece 1.00)
+GEÇTİ  Yağmurda zemin ıslanıyor  (1.00)
+GEÇTİ  Ayarlar diske kaydediliyor
+GEÇTİ  Menüler oluşuyor
+GEÇTİ  HUD oluşuyor
+WARNING: Nodes with non-equal opposite anchors will have their size overridden after _ready(). 
+If you want to set size, change the anchors or consider using set_deferred().
+     at: _set_size (scene/gui/control.cpp:1602)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/test_runner.gd:283)
+GEÇTİ  HUD'da FOTO düğmesi var
+GEÇTİ  Fotoğraf modu: arayüz gizli, çek/filtre/yakınlaştır düğmeleri var
+GEÇTİ  Fotoğraf modu: filtre değişiyor (Sepya)
+GEÇTİ  Fotoğraf modundan çıkılıyor
+GEÇTİ  Ses dosyaları yükleniyor  ([])
+GEÇTİ  Ortam sesleri döngüde  ([])
+GEÇTİ  Konumlu sesler yerleşti (deniz, martı, vapur, dükkan)  (19 ses kaynağı)
+GEÇTİ  Ayak sesi çalıyor
+=== Sonuç: 53 test, 0 kaldı ===
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

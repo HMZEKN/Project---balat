@@ -1,0 +1,244 @@
+{
+ "plaster": {
+  "id": "white_stucco",
+  "name": "White Stucco",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/white_stucco",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "2k"
+ },
+ "plaster2": {
+  "id": "concrete_layers_02",
+  "name": "Concrete Layers 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/concrete_layers_02",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "brick": {
+  "id": "cracked_concrete_wall",
+  "name": "Cracked Concrete Wall",
+  "authors": [
+   "Dimitrios Savva",
+   "Rico Cilliers"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/cracked_concrete_wall",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "2k"
+ },
+ "cobble": {
+  "id": "cobblestone_floor_04",
+  "name": "Cobblestone Floor 04",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/cobblestone_floor_04",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "2k"
+ },
+ "roof": {
+  "id": "clay_roof_tiles_02",
+  "name": "Clay Roof Tiles 02",
+  "authors": [
+   "Amal Kumar"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/clay_roof_tiles_02",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "wood_paint": {
+  "id": "wood_peeling_paint_weathered",
+  "name": "Wood Peeling Paint Weathered",
+  "authors": [
+   "Rob Tuytel",
+   "Dimitrios Savva"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/wood_peeling_paint_weathered",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "wood": {
+  "id": "brown_planks_03",
+  "name": "Brown Planks 03",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/brown_planks_03",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "stone": {
+  "id": "medieval_blocks_06",
+  "name": "Medieval Blocks 06",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/medieval_blocks_06",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "concrete": {
+  "id": "gravel_concrete_03",
+  "name": "Gravel Concrete 03",
+  "authors": [
+   "Charlotte Baglioni"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/gravel_concrete_03",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "paving": {
+  "id": "floor_pattern_02",
+  "name": "Floor Pattern 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/floor_pattern_02",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "asphalt": {
+  "id": "asphalt_02",
+  "name": "Asphalt 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/asphalt_02",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "metal": {
+  "id": "rusty_metal_02",
+  "name": "Rusty Metal 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/rusty_metal_02",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "grass": {
+  "id": "brown_mud_leaves_01",
+  "name": "Brown Mud Leaves 01",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/brown_mud_leaves_01",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "soil": {
+  "id": "forrest_ground_03",
+  "name": "Forest Ground 03",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/forrest_ground_03",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ },
+ "fabric": {
+  "id": "denmin_fabric_02",
+  "name": "Denim Fabric 02",
+  "authors": [
+   "Rob Tuytel"
+  ],
+  "license": "CC0 1.0",
+  "source": "https://polyhaven.com/a/denmin_fabric_02",
+  "maps": {
+   "albedo": "jpg",
+   "normal": "jpg",
+   "rough": "jpg",
+   "ao": "jpg"
+  },
+  "res": "1k"
+ }
+}
