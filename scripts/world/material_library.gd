@@ -220,6 +220,10 @@ func get_material(key: String) -> Material:
 			var bp := ShaderMaterial.new()
 			bp.shader = _shader("res://shaders/barber_pole.gdshader")
 			m = bp
+		"farwin":
+			var fw := ShaderMaterial.new()
+			fw.shader = _shader("res://shaders/far_window.gdshader")
+			m = fw
 		"lamp":
 			var l := ShaderMaterial.new()
 			l.shader = _shader("res://shaders/lamp.gdshader")

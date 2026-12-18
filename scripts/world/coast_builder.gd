@@ -430,6 +430,8 @@ func _build_far_shore(root: Node3D, rng: RandomNumberGenerator) -> void:
 	mm.mesh = bm
 	var count := 1400
 	mm.instance_count = count
+	var lights: Array[Transform3D] = []
+	var light_cols: Array[Color] = []
 	for i in count:
 		var x := rng.randf_range(-1900, 1900)
 		var z := rng.randf_range(z0 + 15, z0 + 380)
@@ -441,6 +443,12 @@ func _build_far_shore(root: Node3D, rng: RandomNumberGenerator) -> void:
 		mm.set_instance_transform(i, xf)
 		var c: Color = [Color(0.86, 0.82, 0.74), Color(0.8, 0.72, 0.62), Color(0.9, 0.88, 0.84), Color(0.72, 0.55, 0.45), Color(0.66, 0.66, 0.66)][rng.randi() % 5]
 		mm.set_instance_color(i, c * rng.randf_range(0.8, 1.05))
+		# gece pencere ışıkları (karşı kıyıdan bakan yüzde)
+		for j in rng.randi_range(1, 4):
+			var lp := Vector3(x + rng.randf_range(-w, w) * 0.4, y - 2.0 + rng.randf_range(2.0, h - 1.0), z - d * 0.5 - 0.5)
+			var ls := rng.randf_range(1.6, 3.0)
+			lights.append(Transform3D(Basis().scaled(Vector3(ls, ls, ls)), lp))
+			light_cols.append(Color(1.0, 0.78, 0.5) * rng.randf_range(0.6, 1.0) if rng.randf() < 0.8 else Color(0.85, 0.9, 1.0) * 0.8)
 	var mmi := MultiMeshInstance3D.new()
 	mmi.name = "FarCity"
 	mmi.multimesh = mm
@@ -451,6 +459,25 @@ func _build_far_shore(root: Node3D, rng: RandomNumberGenerator) -> void:
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mmi.extra_cull_margin = 100.0
 	root.add_child(mmi)
+	var lm := MultiMesh.new()
+	lm.transform_format = MultiMesh.TRANSFORM_3D
+	lm.use_colors = true
+	var lq := QuadMesh.new()
+	lq.size = Vector2(1, 1)
+	lm.mesh = lq
+	lm.instance_count = lights.size()
+	for i in lights.size():
+		lm.set_instance_transform(i, lights[i])
+		lm.set_instance_color(i, light_cols[i])
+	var lmi := MultiMeshInstance3D.new()
+	lmi.name = "FarCityLights"
+	lmi.multimesh = lm
+	var lmat := ShaderMaterial.new()
+	lmat.shader = load("res://shaders/far_lights.gdshader")
+	lmi.material_override = lmat
+	lmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	lmi.extra_cull_margin = 200.0
+	root.add_child(lmi)
 	# camiler (silüet): kubbe + yarım kubbeler + minareler
 	var mq := _kit()
 	var mosques := [Vector2(-420, 760), Vector2(260, 820), Vector2(900, 700), Vector2(-1100, 820)]

@@ -11,6 +11,7 @@ var data: Dictionary
 var buildings: BuildingGenerator
 var streets: StreetBuilder
 var coast: CoastBuilder
+var backdrop: BackdropBuilder
 var props: ShopProps
 var lamps: Array[Node3D] = []
 var animated: Array[Node3D] = []
@@ -26,6 +27,7 @@ func _init(l: MaterialLibrary, path: String) -> void:
 	buildings = BuildingGenerator.new(lib, terrain)
 	streets = StreetBuilder.new(lib, terrain)
 	coast = CoastBuilder.new(lib, terrain)
+	backdrop = BackdropBuilder.new(lib, terrain)
 	props = ShopProps.new(lib, walk_height)
 
 
@@ -108,6 +110,10 @@ func plan(parent: Node3D) -> void:
 	var z_bot: float = st["z_bottom"]
 	_jobs.append(func(): streets.build(parent, z_top, z_bot, rng))
 	_jobs.append(func(): coast.build(parent, rng))
+	_jobs.append(func():
+		var brng := RandomNumberGenerator.new()
+		brng.seed = 777
+		backdrop.build(parent, brng))
 	var number := 1
 	var bidx := 0
 	var bnode := Node3D.new()
