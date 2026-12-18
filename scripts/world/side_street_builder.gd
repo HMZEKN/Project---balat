@@ -5,7 +5,7 @@ extends RefCounted
 ## sokak lambası, kablolar ve çamaşır ipleri. Biri çeşmeyle biten çıkmaz, diğeri
 ## merdivenle yükselen bir sokak.
 
-const WALL_H := 3.3
+const WALL_H := 6.6   # sokağa sırtını veren ev duvarları
 const STEP_H := 0.165
 const STEP_D := 0.4
 
@@ -182,7 +182,7 @@ func _alley(root: Node3D, a: Dictionary, rng: RandomNumberGenerator) -> void:
 	# --- yan duvarlar (binaların arkasından sokağın ucuna kadar) ---
 	var wk := _kit()
 	var wall_start := 8.4
-	var wall_col := [Color(0.86, 0.8, 0.68), Color(0.78, 0.66, 0.56), Color(0.74, 0.76, 0.7), Color(0.84, 0.74, 0.6)]
+	var wall_col := [Color(0.92, 0.78, 0.55), Color(0.82, 0.55, 0.45), Color(0.62, 0.74, 0.68), Color(0.9, 0.86, 0.74), Color(0.72, 0.62, 0.78)]
 	for wsign: float in [-1.0, 1.0]:
 		var wz := wsign * (hw - INSET)
 		var c: Color = wall_col[rng.randi() % wall_col.size()]
@@ -198,13 +198,25 @@ func _alley(root: Node3D, a: Dictionary, rng: RandomNumberGenerator) -> void:
 			var q := [Vector3(xx, g0 - 0.6, wz), Vector3(x2, g1 - 0.6, wz), Vector3(x2, h1, wz), Vector3(xx, h0, wz)]
 			if wsign > 0.0:
 				q = [q[1], q[0], q[3], q[2]]
-			wk.quad("plaster_side", q[0], q[1], q[2], q[3],
+			wk.quad("plaster", q[0], q[1], q[2], q[3],
 				[Vector2(q[0].x, q[0].y) / 2.0, Vector2(q[1].x, q[1].y) / 2.0, Vector2(q[2].x, q[2].y) / 2.0, Vector2(q[3].x, q[3].y) / 2.0])
 			# taş duvar başlığı
 			var zc0 := minf(wz, wz + wsign * 0.5)
 			var zc1 := maxf(wz, wz + wsign * 0.5)
 			wk.aabox("stone", Vector3(xx, minf(h0, h1) - 0.04, zc0 - wsign * 0.04), Vector3(x2, maxf(h0, h1) + 0.12, zc1), null, ["bottom"])
 			xx = x2
+	# pencereler: üst katta sık, zemin katta demir parmaklıklı ve seyrek
+	var gk := _kit()
+	for wsign: float in [-1.0, 1.0]:
+		var wz := wsign * (hw - INSET)
+		var wx := wall_start + rng.randf_range(1.2, 2.2)
+		while wx < L - 1.0:
+			var g := _ground(f, wx, wz)
+			_window(gk, wx, g + 3.9, wz, -wsign, 0.85, 1.35, rng, false)
+			if rng.randf() < 0.35:
+				_window(gk, wx, g + 1.35, wz, -wsign, 0.7, 0.9, rng, true)
+			wx += rng.randf_range(2.6, 3.6)
+	_add(node, gk, "Windows", false, 70.0)
 	# uç duvar
 	var end_base := top_y if stairs else _floor_y_f(f, L, 0.0)
 	wk.color = Color(0.8, 0.76, 0.68, rng.randf())
@@ -263,6 +275,44 @@ func _alley(root: Node3D, a: Dictionary, rng: RandomNumberGenerator) -> void:
 	plate.visibility_range_end = 40.0
 	node.add_child(plate)
 	Registry.register(String(a["id"]), "street", node, {"name": a["name"], "kind": a["kind"]})
+
+
+func _window(k: MeshKit, x: float, y: float, wz: float, inward: float, w: float, h: float, rng: RandomNumberGenerator, bars: bool) -> void:
+	var z0 := wz + inward * 0.005
+	var x0 := x - w * 0.5
+	var x1 := x + w * 0.5
+	k.color = Color(1, 1, 1, rng.randf())
+	var gz := wz + inward * 0.01
+	var q := [Vector3(x0, y, gz), Vector3(x1, y, gz), Vector3(x1, y + h, gz), Vector3(x0, y + h, gz)]
+	if inward < 0.0:
+		q = [q[1], q[0], q[3], q[2]]
+	k.quad("glass", q[0], q[1], q[2], q[3], [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)])
+	var fz0 := minf(z0, z0 + inward * 0.09)
+	var fz1 := maxf(z0, z0 + inward * 0.09)
+	var fc := Color(0.92, 0.9, 0.84, 0.5) if rng.randf() < 0.6 else Color(0.35, 0.22, 0.14, 0.5)
+	k.color = fc
+	var t := 0.06
+	k.aabox("frame", Vector3(x0 - t, y - t, fz0), Vector3(x0, y + h + t, fz1))
+	k.aabox("frame", Vector3(x1, y - t, fz0), Vector3(x1 + t, y + h + t, fz1))
+	k.aabox("frame", Vector3(x0, y + h, fz0), Vector3(x1, y + h + t, fz1))
+	k.aabox("frame", Vector3(x - 0.025, y, fz0), Vector3(x + 0.025, y + h, fz1))
+	k.color = Color(0.8, 0.78, 0.72, 0.5)
+	k.aabox("stone", Vector3(x0 - 0.1, y - t - 0.07, minf(z0, z0 + inward * 0.16)), Vector3(x1 + 0.1, y - t, maxf(z0, z0 + inward * 0.16)))
+	if bars:
+		k.color = Color(0.06, 0.06, 0.06, 0.5)
+		var nb := 5
+		for i in nb:
+			var bx := lerpf(x0 + 0.08, x1 - 0.08, i / float(nb - 1))
+			var bz := z0 + inward * 0.12
+			k.cylinder("metal", Vector3(bx, y, bz), Vector3(bx, y + h, bz), 0.012, 4)
+	elif rng.randf() < 0.75:
+		# ahşap panjurlar (açık)
+		var sc := Color.from_hsv(rng.randf_range(0.25, 0.6), rng.randf_range(0.25, 0.5), rng.randf_range(0.25, 0.45), 0.5)
+		k.color = sc
+		var sz0 := minf(z0, z0 + inward * 0.04)
+		var sz1 := maxf(z0, z0 + inward * 0.04)
+		k.aabox("wood_paint", Vector3(x0 - t - w * 0.5, y - 0.02, sz0), Vector3(x0 - t - 0.02, y + h + 0.02, sz1))
+		k.aabox("wood_paint", Vector3(x1 + t + 0.02, y - 0.02, sz0), Vector3(x1 + t + w * 0.5, y + h + 0.02, sz1))
 
 
 func _door(k: MeshKit, p: Vector3, out: float, rng: RandomNumberGenerator) -> void:
@@ -391,7 +441,7 @@ func _cables(node: Node3D, f: Dictionary, wall_start: float, rng: RandomNumberGe
 	var xx := 1.5
 	while xx < L - 1.5:
 		var g := _ground(f, xx, 0.0)
-		var hy := rng.randf_range(2.8, 3.2) if xx > wall_start else rng.randf_range(4.5, 7.5)
+		var hy := rng.randf_range(3.6, 5.6) if xx > wall_start else rng.randf_range(4.5, 7.5)
 		var pa := Vector3(xx + rng.randf_range(-0.4, 0.4), g + hy, -hw)
 		var pb := Vector3(xx + rng.randf_range(-0.4, 0.4), g + hy + rng.randf_range(-0.2, 0.2), hw)
 		if rng.randf() < 0.45:

@@ -46,9 +46,20 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=0
+process/size_limit={limit}
 detect_3d/compress_to=0
 """
+
+
+# APK boyutu için: renk dokusu tam çözünürlükte, normal en fazla 1024,
+# pürüzlülük ve AO (düşük frekanslı) en fazla 512 piksel olarak içe aktarılır.
+SIZE_LIMIT = {"albedo": 0, "normal": 1024, "rough": 512, "ao": 512}
+
+
+def write_import(path, dst):
+    rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+    open(path + ".import", "w").write(IMPORT_TMPL.format(
+        path=rel, normal=1 if dst == "normal" else 0, limit=SIZE_LIMIT.get(dst, 0)))
 
 
 def get(url, binary=False, tries=4):
@@ -120,7 +131,7 @@ def main():
                 path = os.path.join(d, f"{dst}.{ext}")
                 open(path, "wb").write(get(fmt["url"], binary=True))
                 rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
-                open(path + ".import", "w").write(IMPORT_TMPL.format(path=rel, normal=1 if dst == "normal" else 0))
+                write_import(path, dst)
                 got[dst] = ext
                 break
         chosen[slot] = {
@@ -130,6 +141,12 @@ def main():
         print(f"[indirildi] {slot}: {aid} {got}")
         json.dump(chosen, open(chosen_path, "w"), indent=1, ensure_ascii=False)
     json.dump(chosen, open(chosen_path, "w"), indent=1, ensure_ascii=False)
+    # önbellekten gelenler dahil tüm içe aktarma ayarlarını güncel tut
+    for slot in cfg["textures"]:
+        for dst, ext in chosen.get(slot, {}).get("maps", {}).items():
+            path = os.path.join(OUT, slot, f"{dst}.{ext}")
+            if os.path.exists(path):
+                write_import(path, dst)
     missing = [s for s in cfg["textures"] if "albedo" not in chosen.get(s, {}).get("maps", {})]
     if missing:
         print("EKSİK:", missing)

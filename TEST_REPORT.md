@@ -64,4 +64,4 @@ Bu görüntülerle bulunan ve düzeltilen hatalar:
 - Fotoğraf modu fotoğrafları uygulamanın kendi klasörüne kaydeder, telefon galerisinde görünmez
 - Arka plandaki evler basit kutular; uzaktan bakmak için yapıldı
 - Haritanın batı ucunda arka plan sert bitiyor, sis kısmen saklıyor
-- APK 110 MB (dokular sıkıştırılmadan)
+- APK boyutu küçültüldü (önceki 110 MB idi); yeni boyut derleme sonucunda yazılacak
