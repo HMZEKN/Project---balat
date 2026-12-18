@@ -199,6 +199,10 @@ func _screen_settings() -> Control:
 		func(x): Settings.set_value("view/fov", x))
 	_check(v, "Yürürken kafa sallanması", bool(Settings.get_value("view/head_bob")),
 		func(x): Settings.set_value("view/head_bob", x))
+	_slider(v, "Ses düzeyi", 0.0, 1.0, 0.05, float(Settings.get_value("audio/master")), "%.2f",
+		func(x): Settings.set_value("audio/master", x))
+	_slider(v, "Ortam sesleri (rüzgâr, deniz, yağmur)", 0.0, 1.0, 0.05, float(Settings.get_value("audio/ambience")), "%.2f",
+		func(x): Settings.set_value("audio/ambience", x))
 	_back(v)
 	_fit(v)
 	return _root_of(v)

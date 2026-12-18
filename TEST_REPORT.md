@@ -53,7 +53,7 @@ Bu görüntülerle bulunan ve düzeltilen hatalar:
 
 ## Bilinen eksikler
 
-- Ses yok
+- Sesler sentezle üretildi; CI sunucusunda ses çıkışı olmadığı için kulakla dinlenmedi, yalnızca yüklenip çaldığı test edildi
 - Park, ara sokaklar ve merdivenler yok
 - Araba, kedi, güvercin yok
 - Fotoğraf modu yok

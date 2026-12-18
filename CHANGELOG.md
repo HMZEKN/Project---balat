@@ -5,6 +5,11 @@
 - Arka plan evlerinin pencereleri gece yanıyor
 - Karşı kıyıya gece şehir ışıkları eklendi
 - Sahil boyunca mahallenin iki yanına evler eklendi
+- Ses eklendi: rüzgâr, şehir uğultusu, gece sesi, yağmur, rıhtıma vuran dalgalar, martılar, vapur düdüğü
+- Ayak sesleri: taş yolda ve ahşap iskelede farklı, koşarken yüksek, eğilince kısık
+- Kahvehane ve çay ocağının önünde çay kaşığı, berberin önünde makas sesi (07:00-23:00)
+- Ayarlar'a ses düzeyi ve ortam sesleri kaydırıcıları eklendi
+- Masaüstünde Esc ile duraklatma
 
 ## v1.0.6
 - Dokunmatik butonlar ve joystick görünmüyordu, düzeltildi (v1.0.5'te telefonda hareket edilemezdi)
@@ -17,7 +22,6 @@
 - 36 otomatik test
 
 ## Sırada
-- Ses: rüzgâr, martı, vapur düdüğü, ayak sesi, yağmur, 3D konumlu dükkan sesleri
 - Park, ara sokaklar ve merdivenler
 - Park hâlindeki arabalar, motosikletler
 - Kediler ve güvercinler

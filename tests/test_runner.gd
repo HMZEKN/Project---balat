@@ -212,6 +212,33 @@ func _run() -> void:
 	add_child(hud)
 	check("HUD oluşuyor", hud.minimap != null)
 
+	# sesler: tüm dosyalar yükleniyor, döngüler dönüyor, konumlu sesler yerleşiyor
+	var audio := AudioManager.new()
+	audio.sky = sky
+	add_child(audio)
+	var missing: Array[String] = []
+	var not_loop: Array[String] = []
+	for sname: String in ["wind_loop", "sea_loop", "rain_loop", "city_loop", "night_loop", "gull_1", "gull_2", "gull_3",
+			"ferry_horn", "step_stone_1", "step_stone_4", "step_wood_1", "tea_clink_1", "scissors_1", "cat_meow_1", "pigeon_coo"]:
+		var st := audio.stream(sname)
+		if st == null:
+			missing.append(sname)
+		elif sname.ends_with("_loop"):
+			var w := st as AudioStreamWAV
+			if w and w.loop_mode == AudioStreamWAV.LOOP_DISABLED:
+				not_loop.append(sname)
+	check("Ses dosyaları yükleniyor", missing.is_empty(), str(missing))
+	check("Ortam sesleri döngüde", not_loop.is_empty(), str(not_loop))
+	audio.player = pl
+	audio.setup_world(root, builder.animated)
+	var p3d := 0
+	for c in _all_nodes(root):
+		if c is AudioStreamPlayer3D:
+			p3d += 1
+	check("Konumlu sesler yerleşti (deniz, martı, vapur, dükkan)", p3d >= 12, "%d ses kaynağı" % p3d)
+	audio.on_footstep("stone")
+	check("Ayak sesi çalıyor", audio._steps.stream != null)
+
 
 func _footprint(b: Node3D) -> PackedVector2Array:
 	var info: Dictionary = b.get_meta("info", {})
@@ -267,3 +294,10 @@ func _write_report() -> void:
 		return
 	for r in _results:
 		fa.store_line("%s\t%s\t%s" % ["PASS" if r[1] else "FAIL", r[0], r[2]])
+
+
+func _all_nodes(n: Node) -> Array[Node]:
+	var out: Array[Node] = [n]
+	for c in n.get_children():
+		out.append_array(_all_nodes(c))
+	return out
