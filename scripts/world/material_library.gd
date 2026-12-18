@@ -19,7 +19,7 @@ const TILES := {
 	"frame": 0.8, "stone": 1.6, "roof": 1.8, "metal": 1.0, "zinc": 1.0, "concrete": 2.0,
 	"curb": 1.0, "cobble": 1.8, "fabric": 1.2, "plastic": 1.0, "dark": 1.0, "sign": 1.0,
 	"stone_step": 1.2, "lamp": 1.0, "bark": 1.5, "leaves": 1.0, "rubber": 1.0, "chrome": 1.0,
-	"car_paint": 1.0, "glass_car": 1.0, "terracotta": 0.6,
+	"car_paint": 1.0, "glass_car": 1.0, "terracotta": 0.6, "fur": 1.0,
 }
 
 
@@ -194,6 +194,8 @@ func get_material(key: String) -> Material:
 			m = _surface("fabric", {"tint_strength": 0.95, "tex_mean": 0.5, "grime_strength": 0.0, "porosity": 0.8}, true)
 		"plastic":
 			m = _surface("", {"tint_strength": 1.0, "tex_mean": 1.0, "roughness_add": -0.55, "grime_strength": 0.0, "porosity": 0.1})
+		"fur":
+			m = _surface("", {"tint_strength": 1.0, "tex_mean": 1.0, "roughness_add": 0.25, "grime_strength": 0.0, "porosity": 0.2, "specular_amt": 0.2})
 		"rubber":
 			m = _surface("", {"tint_strength": 1.0, "tex_mean": 1.0, "roughness_add": -0.15, "base_color": Color(0.05, 0.05, 0.05)})
 		"chrome":

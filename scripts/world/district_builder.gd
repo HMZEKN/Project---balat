@@ -12,6 +12,7 @@ var buildings: BuildingGenerator
 var streets: StreetBuilder
 var coast: CoastBuilder
 var backdrop: BackdropBuilder
+var life: LifeBuilder
 var props: ShopProps
 var lamps: Array[Node3D] = []
 var animated: Array[Node3D] = []
@@ -28,6 +29,7 @@ func _init(l: MaterialLibrary, path: String) -> void:
 	streets = StreetBuilder.new(lib, terrain)
 	coast = CoastBuilder.new(lib, terrain)
 	backdrop = BackdropBuilder.new(lib, terrain)
+	life = LifeBuilder.new(lib, terrain, walk_height)
 	props = ShopProps.new(lib, walk_height)
 
 
@@ -114,6 +116,10 @@ func plan(parent: Node3D) -> void:
 		var brng := RandomNumberGenerator.new()
 		brng.seed = 777
 		backdrop.build(parent, brng))
+	_jobs.append(func():
+		var lrng := RandomNumberGenerator.new()
+		lrng.seed = 2026
+		life.build(parent, lrng))
 	var number := 1
 	var bidx := 0
 	var bnode := Node3D.new()
@@ -196,6 +202,7 @@ func plan(parent: Node3D) -> void:
 		lamps.append_array(streets.lamp_nodes)
 		lamps.append_array(coast.lamp_nodes)
 		animated.append_array(coast.animated)
+		animated.append_array(life.animated)
 		_bounds(parent)
 	)
 	# başlangıç: yokuşun ortası, Haliç'e doğru bakış

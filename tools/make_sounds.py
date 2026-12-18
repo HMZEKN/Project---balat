@@ -241,10 +241,27 @@ def pigeon_coo():
     write_wav("pigeon_coo", lowpass(y, 900))
 
 
+def wings():
+    """Güvercin sürüsü havalanırken kanat çırpışları."""
+    m = int(1.6 * SR)
+    y = np.zeros(m)
+    for _ in range(9):  # birkaç kuş
+        start = rng.uniform(0, 0.35)
+        rate = rng.uniform(9, 13)
+        for k in range(int(rate * 1.1)):
+            c = int((start + k / rate) * SR)
+            ln = int(0.05 * SR)
+            if c + ln >= m:
+                break
+            burst = shaped_noise(ln, band(250, 2500, 1.0)) * np.sin(np.linspace(0, np.pi, ln)) ** 2
+            y[c:c + ln] += burst * (1 - k / (rate * 1.2)) * rng.uniform(0.5, 1.0)
+    write_wav("wings_flap", y)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     wind(); sea(); rain(); city(); night()
     gull("gull_1", 3, 1350); gull("gull_2", 2, 1150); gull("gull_3", 4, 1500)
     ferry_horn()
     steps("step_stone", 4, "stone"); steps("step_wood", 3, "wood")
-    tea_clink(); scissors(); cat_meow(); pigeon_coo()
+    tea_clink(); scissors(); cat_meow(); pigeon_coo(); wings()

@@ -118,6 +118,23 @@ func _one_shot_3d(parent: Node3D, pos: Vector3, db: float, unit: float, max_d: f
 	return p
 
 
+## Tek seferlik konumlu ses: çalınca kendini siler.
+func play_at(parent: Node3D, key: String, offset: Vector3, db: float, unit: float, max_d: float, pitch := 1.0) -> void:
+	var s := stream(key)
+	if s == null or parent == null or not parent.is_inside_tree():
+		return
+	var p := AudioStreamPlayer3D.new()
+	p.stream = s
+	p.position = offset
+	p.volume_db = db
+	p.unit_size = unit
+	p.max_distance = max_d
+	p.pitch_scale = pitch
+	p.finished.connect(p.queue_free)
+	parent.add_child(p)
+	p.play()
+
+
 ## Dünya kurulduktan sonra çağrılır: konumlu sesleri yerleştirir.
 func setup_world(world: Node3D, animated: Array) -> void:
 	# deniz: rıhtım boyunca ve iskele ucunda

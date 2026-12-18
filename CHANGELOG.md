@@ -10,6 +10,9 @@
 - Kahvehane ve çay ocağının önünde çay kaşığı, berberin önünde makas sesi (07:00-23:00)
 - Ayarlar'a ses düzeyi ve ortam sesleri kaydırıcıları eklendi
 - Masaüstünde Esc ile duraklatma
+- Sahil yolunda park hâlinde 15'e yakın araba (biri sarı taksi, hepsinde 34 plakası), ana caddede 4 motosiklet; araçların çarpışma kutusu var
+- 9 sokak kedisi (oturan, yatan, ayakta; biri bir arabanın kaputunda uyuyor): kuyruk sallar, yaklaşınca başını çevirir, yanındayken miyavlar
+- 3 güvercin sürüsü (21 kuş): gagalar, dolaşır, yaklaşınca ya da koşarak gelince hep birlikte havalanır, sonra geri konar
 
 ## v1.0.6
 - Dokunmatik butonlar ve joystick görünmüyordu, düzeltildi (v1.0.5'te telefonda hareket edilemezdi)
@@ -23,8 +26,6 @@
 
 ## Sırada
 - Park, ara sokaklar ve merdivenler
-- Park hâlindeki arabalar, motosikletler
-- Kediler ve güvercinler
 - Fotoğraf modu
 - Karşı kıyı silüetinin daha ayrıntılı hâli
 - APK boyutunu küçültme (doku sıkıştırma)

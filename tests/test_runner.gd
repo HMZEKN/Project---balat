@@ -103,6 +103,38 @@ func _run() -> void:
 	check("Tüm işletme tabelaları Türkçe adıyla var", sign_missing.is_empty(), str(sign_missing))
 	check("Sokak lambaları var", builder.lamps.size() >= 10, str(builder.lamps.size()))
 	check("Canlı öğeler (tekne, vapur, martı) var", builder.animated.size() >= 10, str(builder.animated.size()))
+	# canlılık: araçlar, kediler, güvercinler
+	check("Park hâlinde araçlar var (en az 10)", Registry.ids_of_type("vehicle").size() >= 10, str(Registry.ids_of_type("vehicle").size()))
+	check("Kediler var (en az 6)", Registry.ids_of_type("cat").size() >= 6, str(Registry.ids_of_type("cat").size()))
+	var pigeons: Array[Node3D] = []
+	for a in builder.animated:
+		if a.has_meta("pigeon"):
+			pigeons.append(a)
+	check("Güvercinler var (en az 15)", pigeons.size() >= 15, str(pigeons.size()))
+	var crit := CritterAnimator.new()
+	crit.follow_camera = false
+	add_child(crit)
+	crit.setup(builder.animated)
+	var watcher := Node3D.new()
+	add_child(watcher)
+	watcher.global_position = Vector3(0, -500, 0)
+	crit._process(0.1)
+	var pg: Node3D = pigeons[0] if not pigeons.is_empty() else null
+	if pg:
+		crit.viewer = watcher
+		watcher.global_position = pg.global_position + Vector3(1.0, 1.7, 0.0)
+		for i in 6:
+			crit._process(0.1)
+		var st: String = (pg.get_meta("pigeon") as Dictionary)["state"]
+		check("Güvercin yaklaşınca havalanıyor", st == "fly", st)
+		var same_flock := 0
+		for q in pigeons:
+			var qd: Dictionary = q.get_meta("pigeon")
+			if qd["flock"] == (pg.get_meta("pigeon") as Dictionary)["flock"] and qd["state"] == "fly":
+				same_flock += 1
+		check("Bütün sürü birlikte kalkıyor", same_flock >= 3, "%d kuş" % same_flock)
+	crit.queue_free()
+	watcher.queue_free()
 	for id: String in ["BLT-ST-01", "BLT-FERRY-01"]:
 		check("Kayıt var: " + id, not Registry.get_entry(id).is_empty())
 
@@ -219,7 +251,7 @@ func _run() -> void:
 	var missing: Array[String] = []
 	var not_loop: Array[String] = []
 	for sname: String in ["wind_loop", "sea_loop", "rain_loop", "city_loop", "night_loop", "gull_1", "gull_2", "gull_3",
-			"ferry_horn", "step_stone_1", "step_stone_4", "step_wood_1", "tea_clink_1", "scissors_1", "cat_meow_1", "pigeon_coo"]:
+			"ferry_horn", "step_stone_1", "step_stone_4", "step_wood_1", "tea_clink_1", "scissors_1", "cat_meow_1", "pigeon_coo", "wings_flap"]:
 		var st := audio.stream(sname)
 		if st == null:
 			missing.append(sname)

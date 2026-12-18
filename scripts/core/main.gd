@@ -11,6 +11,7 @@ var builder: DistrictBuilder
 var sky: SkyController
 var animator: AmbientAnimator
 var audio: AudioManager
+var critters: CritterAnimator
 var graphics: GraphicsManager
 var player: Player
 var cine_cam: Camera3D
@@ -66,6 +67,10 @@ func _ready() -> void:
 	audio.name = "Audio"
 	audio.sky = sky
 	add_child(audio)
+	critters = CritterAnimator.new()
+	critters.name = "Critters"
+	critters.audio = audio
+	add_child(critters)
 	graphics = GraphicsManager.new()
 	graphics.name = "Graphics"
 	graphics.sky = sky
@@ -170,6 +175,7 @@ func _on_built() -> void:
 		var st: Dictionary = builder.data["streets"][0]
 		hud.minimap.collect(broot, builder.terrain, st["z_top"], st["z_bottom"])
 	animator.setup(builder.animated, builder.lamps)
+	critters.setup(builder.animated)
 	animator.viewer = cine_cam
 	audio.player = player
 	audio.setup_world(world, builder.animated)

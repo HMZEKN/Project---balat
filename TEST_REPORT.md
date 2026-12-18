@@ -55,7 +55,6 @@ Bu görüntülerle bulunan ve düzeltilen hatalar:
 
 - Sesler sentezle üretildi; CI sunucusunda ses çıkışı olmadığı için kulakla dinlenmedi, yalnızca yüklenip çaldığı test edildi
 - Park, ara sokaklar ve merdivenler yok
-- Araba, kedi, güvercin yok
 - Fotoğraf modu yok
 - Arka plandaki evler basit kutular; uzaktan bakmak için yapıldı
 - Haritanın batı ucunda arka plan sert bitiyor, sis kısmen saklıyor
