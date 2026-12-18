@@ -83,7 +83,7 @@ func build(spec: Dictionary) -> Node3D:
 		style = "brick"
 	if spec.has("style"):
 		style = spec["style"]
-	var wall_key := {"plaster": "plaster", "wood": "wood_paint", "brick": "brick"}[style]
+	var wall_key: String = {"plaster": "plaster", "wood": "wood_paint", "brick": "brick"}[style]
 	var base_col: Color = PALETTE[rng.randi() % PALETTE.size()]
 	base_col = base_col.lerp(Color(0.8, 0.78, 0.74), rng.randf_range(0.0, 0.25))
 	base_col = base_col * rng.randf_range(0.9, 1.05)
