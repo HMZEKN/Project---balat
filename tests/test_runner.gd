@@ -1,0 +1,240 @@
+extends Node
+## Başsız (headless) otomatik testler. CI'da çalışır:
+##   godot --headless --path . res://tests/test_runner.tscn
+## Her test GEÇTİ/KALDI yazar; biri bile kalırsa çıkış kodu 1 olur.
+
+var _results: Array = []
+var _fail := 0
+
+
+func check(name: String, ok: bool, detail := "") -> void:
+	_results.append([name, ok, detail])
+	if not ok:
+		_fail += 1
+	print("%s  %s%s" % ["GEÇTİ" if ok else "KALDI", name, ("  (" + detail + ")") if detail != "" else ""])
+
+
+func _ready() -> void:
+	print("=== PROJECT BALAT otomatik testler ===")
+	print("Godot ", Engine.get_version_info()["string"])
+	await _run()
+	print("=== Sonuç: %d test, %d kaldı ===" % [_results.size(), _fail])
+	_write_report()
+	get_tree().quit(1 if _fail > 0 else 0)
+
+
+func _run() -> void:
+	# --- veri
+	var f := FileAccess.open("res://data/districts/balat_v1.json", FileAccess.READ)
+	check("Mahalle verisi okunuyor", f != null)
+	var data: Dictionary = JSON.parse_string(f.get_as_text()) if f else {}
+	var bizs: Array = data.get("businesses", [])
+	check("12 işletme tanımlı", bizs.size() == 12, str(bizs.size()))
+	var need := ["kahvehane", "bakkal", "firin", "berber", "kuyumcu", "telefoncu", "eczane", "manav", "kasap", "cay_ocagi", "pastane", "lokanta"]
+	var types := []
+	for b in bizs:
+		types.append(b["type"])
+	var missing := []
+	for t in need:
+		if not types.has(t):
+			missing.append(t)
+	check("İstenen 12 işletme türü var", missing.is_empty(), "eksik: " + str(missing) + " / var: " + str(types))
+
+	# --- dünya kurulumu
+	var root := Node3D.new()
+	root.name = "World"
+	add_child(root)
+	var lib := MaterialLibrary.new(1)
+	var builder := DistrictBuilder.new(lib, "res://data/districts/balat_v1.json")
+	var t0 := Time.get_ticks_msec()
+	builder.plan(root)
+	var jobs := builder.job_count()
+	while not builder.step():
+		pass
+	var ms := Time.get_ticks_msec() - t0
+	check("Mahalle hatasız kuruldu", root.get_child_count() > 3, "%d iş, %d ms (CI işlemcisinde)" % [jobs, ms])
+	check("Eksik doku yok", lib.missing_textures.is_empty(), str(lib.missing_textures))
+
+	var broot := root.get_node_or_null("Buildings")
+	var bcount := broot.get_child_count() if broot else 0
+	check("Bina sayısı 40-60 arası", bcount >= 40 and bcount <= 60, str(bcount))
+	check("Her binanın kaydı var (benzersiz ID)", Registry.ids_of_type("building").size() == bcount,
+		"%d kayıt / %d bina" % [Registry.ids_of_type("building").size(), bcount])
+	check("Tekrarlanan kimlik yok", Registry.duplicates == 0, str(Registry.duplicates))
+	check("12 işletme dünyada yerleşik", Registry.ids_of_type("business").size() == 12, str(Registry.ids_of_type("business")))
+
+	var no_col := 0
+	var no_occ := 0
+	var floating := 0
+	var styles := {}
+	var colors := {}
+	var blist: Array = broot.get_children() if broot else []
+	for b in blist:
+		var has_col := false
+		var has_occ := false
+		for c in b.get_children():
+			if c is StaticBody3D:
+				has_col = true
+			if c is OccluderInstance3D:
+				has_occ = true
+		if not has_col:
+			no_col += 1
+		if not has_occ:
+			no_occ += 1
+		var p: Vector3 = (b as Node3D).global_position
+		if p.y - builder.terrain.height(p.x, p.z) > 0.05:
+			floating += 1
+		var info: Dictionary = b.get_meta("info", {})
+		styles[str(info.get("style", "?")) + "_" + str(info.get("floors", 0))] = true
+	check("Her binada çarpışma kutusu var", no_col == 0, "%d eksik" % no_col)
+	check("Her binada görünmezlik (occluder) var", no_occ == 0, "%d eksik" % no_occ)
+	check("Havada duran bina yok", floating == 0, "%d bina" % floating)
+	check("Bina çeşitliliği (stil x kat) en az 6", styles.size() >= 6, str(styles.keys()))
+
+	# tabelalar okunur Türkçe metin
+	var label_texts := []
+	_collect_labels(root, label_texts)
+	var sign_missing := []
+	for b in bizs:
+		if not label_texts.has(b["name"]):
+			sign_missing.append(b["name"])
+	check("Tüm işletme tabelaları Türkçe adıyla var", sign_missing.is_empty(), str(sign_missing))
+	check("Sokak lambaları var", builder.lamps.size() >= 10, str(builder.lamps.size()))
+	check("Canlı öğeler (tekne, vapur, martı) var", builder.animated.size() >= 10, str(builder.animated.size()))
+	for id in ["BLT-ST-01", "BLT-FERRY-01"]:
+		check("Kayıt var: " + id, not Registry.get_entry(id).is_empty())
+
+	var stats := {"verts": 0, "meshes": 0, "surfaces": 0}
+	_mesh_stats(root, stats)
+	check("Geometri bütçesi (< 3.5M köşe)", stats["verts"] < 3500000,
+		"%d köşe, %d mesh, %d yüzey" % [stats["verts"], stats["meshes"], stats["surfaces"]])
+
+	# --- fizik: başlangıç noktası zeminde mi, oyuncu yürüyebiliyor mu
+	for i in 3:
+		await get_tree().physics_frame
+	var sp := builder.spawn.origin
+	var space := root.get_world_3d().direct_space_state
+	var q := PhysicsRayQueryParameters3D.create(sp + Vector3(0, 1, 0), sp + Vector3(0, -3, 0))
+	var hit := space.intersect_ray(q)
+	check("Başlangıç noktasının altında zemin var", not hit.is_empty(),
+		("mesafe %.2f m" % (sp.y - (hit["position"] as Vector3).y)) if not hit.is_empty() else "zemin yok")
+
+	var pl := Player.new()
+	root.add_child(pl)
+	pl.place(builder.spawn)
+	pl.controls_enabled = true
+	for i in 30:
+		await get_tree().physics_frame
+	check("Oyuncu zemine oturuyor", pl.is_on_floor(), "y=%.2f" % pl.global_position.y)
+	var start := pl.global_position
+	pl.move_input = Vector2(0, 1)
+	for i in 120:
+		await get_tree().physics_frame
+	var walked := Vector2(pl.global_position.x - start.x, pl.global_position.z - start.z).length()
+	check("Yürüme hızı ~1.5 m/s", walked > 2.4 and walked < 3.3, "2 sn'de %.2f m" % walked)
+	start = pl.global_position
+	pl.running = true
+	for i in 60:
+		await get_tree().physics_frame
+	var ran := Vector2(pl.global_position.x - start.x, pl.global_position.z - start.z).length()
+	check("Koşma hızı ~5 m/s", ran > 3.8 and ran < 5.4, "1 sn'de %.2f m" % ran)
+	pl.move_input = Vector2.ZERO
+	pl.running = false
+	for i in 20:
+		await get_tree().physics_frame
+	check("Oyuncu yokuşta düşmüyor", pl.global_position.y > -2.0 and pl.is_on_floor(), "y=%.2f" % pl.global_position.y)
+	pl.request_jump()
+	var max_y := pl.global_position.y
+	var y0 := max_y
+	for i in 40:
+		await get_tree().physics_frame
+		max_y = maxf(max_y, pl.global_position.y)
+	check("Zıplama çalışıyor", max_y - y0 > 0.4, "%.2f m" % (max_y - y0))
+	pl.set_crouch(true)
+	await get_tree().physics_frame
+	check("Eğilme çalışıyor", pl.crouching and is_equal_approx(pl.shape.height, Player.CROUCH_HEIGHT))
+	pl.set_crouch(false)
+	# kaldırıma çıkma: sokak ortasından kaldırıma doğru yürü
+	var cz := -30.0
+	var cx := builder.terrain.street_center_x(cz)
+	pl.global_position = Vector3(cx + 1.5, builder.terrain.height(cx + 1.5, cz) + 0.2, cz)
+	pl.yaw = -PI * 0.5   # doğuya bak
+	pl.rotation.y = pl.yaw
+	for i in 20:
+		await get_tree().physics_frame
+	var y_before := pl.global_position.y
+	pl.move_input = Vector2(0, 1)
+	for i in 90:
+		await get_tree().physics_frame
+	pl.move_input = Vector2.ZERO
+	check("Kaldırıma çıkabiliyor", pl.global_position.y - y_before > 0.1 and pl.global_position.x > cx + 2.9,
+		"x %.2f -> kaldırım %.2f, yükseklik farkı %.2f" % [pl.global_position.x, cx + StreetBuilder.ROAD_HALF, pl.global_position.y - y_before])
+	pl.global_position = Vector3(0, -30, 0)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	check("Düşünce başlangıca dönüyor", pl.global_position.distance_to(builder.spawn.origin) < 1.0)
+
+	# --- saat, hava, ayarlar
+	GameClock.set_paused(false)
+	GameClock.set_hour(0.0)
+	GameClock._process(900.0)
+	check("Gün 30 dakika: 15 dk = 12 saat", absf(GameClock.hour - 12.0) < 0.01, "%.3f" % GameClock.hour)
+	check("5 hava durumu var", WeatherState.NAMES.size() == 5)
+	var sky := SkyController.new()
+	root.add_child(sky)
+	GameClock.set_hour(13.0)
+	sky.update_now()
+	var nf_day := sky.night_factor
+	GameClock.set_hour(22.5)
+	sky.update_now()
+	var nf_night := sky.night_factor
+	check("Gece/gündüz geçişi", nf_day < 0.05 and nf_night > 0.9, "gündüz %.2f gece %.2f" % [nf_day, nf_night])
+	WeatherState.set_kind(3)
+	sky.snap_weather()
+	check("Yağmurda zemin ıslanıyor", float(RenderingServer.global_shader_parameter_get("wetness")) > 0.9)
+	WeatherState.set_kind(1)
+	sky.snap_weather()
+
+	var old: float = Settings.get_value("controls/sensitivity")
+	Settings.set_value("controls/sensitivity", 1.77)
+	var cfg := ConfigFile.new()
+	var ok := cfg.load(Settings.PATH) == OK and absf(float(cfg.get_value("controls", "sensitivity", 0.0)) - 1.77) < 0.001
+	check("Ayarlar diske kaydediliyor", ok)
+	Settings.set_value("controls/sensitivity", old)
+
+	# arayüz sınıfları hatasız oluşuyor
+	var menus := Menus.new()
+	add_child(menus)
+	check("Menüler oluşuyor", menus.get_child_count() > 3)
+	var hud := Hud.new()
+	add_child(hud)
+	check("HUD oluşuyor", hud.minimap != null)
+
+
+func _collect_labels(n: Node, out: Array) -> void:
+	for c in n.get_children():
+		if c is Label3D:
+			out.append((c as Label3D).text)
+		_collect_labels(c, out)
+
+
+func _mesh_stats(n: Node, s: Dictionary) -> void:
+	for c in n.get_children():
+		if c is MeshInstance3D and (c as MeshInstance3D).mesh is ArrayMesh:
+			var m := (c as MeshInstance3D).mesh as ArrayMesh
+			s["meshes"] += 1
+			for i in m.get_surface_count():
+				s["surfaces"] += 1
+				var arr := m.surface_get_arrays(i)
+				s["verts"] += (arr[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()
+		elif c is MultiMeshInstance3D:
+			s["meshes"] += 1
+		_mesh_stats(c, s)
+
+
+func _write_report() -> void:
+	var fa := FileAccess.open("user://test_results.txt", FileAccess.WRITE)
+	if fa == null:
+		return
+	for r in _results:
+		fa.store_line("%s\t%s\t%s" % ["PASS" if r[1] else "FAIL", r[0], r[2]])

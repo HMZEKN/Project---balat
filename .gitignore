@@ -1,0 +1,11 @@
+.godot/
+/android/
+export/*.apk
+export/*.zip
+assets/textures/ph/
+assets/hdri/
+assets/models/ph/
+shots/
+test_output.txt
+*.tmp
+__pycache__/

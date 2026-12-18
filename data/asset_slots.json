@@ -1,0 +1,20 @@
+{
+  "_comment": "Poly Haven (CC0) doku yuvaları. 'pin' doluysa o varlık kullanılır; boşsa anahtar kelimelerle en uygun ve en çok indirilen seçilir.",
+  "textures": {
+    "plaster":   {"res": "2k", "pin": "", "want": ["plaster", "stucco", "painted"], "avoid": ["floor", "ceiling", "tiles", "brick"]},
+    "plaster2":  {"res": "1k", "pin": "", "want": ["plaster", "rough", "wall", "concrete"], "avoid": ["floor", "tiles", "brick", "painted"]},
+    "brick":     {"res": "2k", "pin": "", "want": ["brick", "red", "old", "wall"], "avoid": ["floor", "white", "pavement", "path"]},
+    "cobble":    {"res": "2k", "pin": "", "want": ["cobblestone", "cobble", "setts"], "avoid": ["wall", "brick"]},
+    "roof":      {"res": "1k", "pin": "", "want": ["roof", "tiles", "clay", "terracotta"], "avoid": ["floor", "ceramic", "bathroom", "slate"]},
+    "wood_paint":{"res": "1k", "pin": "", "want": ["planks", "painted", "wood", "weathered"], "avoid": ["floor", "parquet"]},
+    "wood":      {"res": "1k", "pin": "", "want": ["wood", "planks", "door", "old"], "avoid": ["floor", "parquet", "painted", "bark"]},
+    "stone":     {"res": "1k", "pin": "", "want": ["stone", "wall", "blocks", "castle"], "avoid": ["floor", "pavement", "brick", "tiles"]},
+    "concrete":  {"res": "1k", "pin": "", "want": ["concrete", "pavement", "sidewalk", "floor"], "avoid": ["wall", "tiles"]},
+    "paving":    {"res": "1k", "pin": "", "want": ["paving", "pavers", "slabs", "stone"], "avoid": ["wall", "brick"]},
+    "asphalt":   {"res": "1k", "pin": "", "want": ["asphalt", "road", "tarmac"], "avoid": ["line", "marking"]},
+    "metal":     {"res": "1k", "pin": "", "want": ["metal", "painted", "rust", "rusty"], "avoid": ["floor", "grid", "corrugated"]},
+    "grass":     {"res": "1k", "pin": "", "want": ["grass", "lawn", "meadow"], "avoid": ["rock", "dry", "aerial"]},
+    "soil":      {"res": "1k", "pin": "", "want": ["ground", "soil", "dirt", "forest"], "avoid": ["rock", "snow", "sand"]},
+    "fabric":    {"res": "1k", "pin": "", "want": ["fabric", "cloth", "canvas", "denim"], "avoid": ["leather", "carpet"]}
+  }
+}

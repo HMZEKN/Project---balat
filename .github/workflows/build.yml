@@ -1,0 +1,183 @@
+name: APK derle
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'GitHub Release olarak yayınla'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Boş bırakılırsa en son kararlı Godot 4 sürümü kullanılır.
+  GODOT_TAG_OVERRIDE: ''
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot sürümünü bul
+        id: gd
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "$GODOT_TAG_OVERRIDE" ]; then TAG="$GODOT_TAG_OVERRIDE"; else
+            TAG=$(gh api repos/godotengine/godot/releases/latest --jq .tag_name)
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "tpl=${TAG/-/.}" >> "$GITHUB_OUTPUT"
+          echo "mm=$(echo "$TAG" | sed -E 's/^([0-9]+\.[0-9]+).*/\1/')" >> "$GITHUB_OUTPUT"
+          echo "Godot: $TAG"
+
+      - name: Godot önbelleği
+        id: gdcache
+        uses: actions/cache@v4
+        with:
+          path: ~/godot
+          key: godot-${{ steps.gd.outputs.tag }}
+
+      - name: Godot ve dışa aktarma şablonlarını indir
+        if: steps.gdcache.outputs.cache-hit != 'true'
+        run: |
+          TAG=${{ steps.gd.outputs.tag }}
+          mkdir -p ~/godot && cd ~/godot
+          curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/$TAG/Godot_v${TAG}_linux.x86_64.zip"
+          unzip -q godot.zip && mv Godot_v${TAG}_linux.x86_64 godot && rm godot.zip
+          curl -fsSL -o tpl.tpz "https://github.com/godotengine/godot/releases/download/$TAG/Godot_v${TAG}_export_templates.tpz"
+
+      - name: Godot kurulumu
+        run: |
+          sudo ln -sf ~/godot/godot /usr/local/bin/godot
+          mkdir -p ~/.local/share/godot/export_templates/${{ steps.gd.outputs.tpl }}
+          cd ~/.local/share/godot/export_templates/${{ steps.gd.outputs.tpl }}
+          unzip -qo ~/godot/tpl.tpz && mv templates/* . && rmdir templates
+          ls
+          godot --version
+
+      - name: Varlık önbelleği (CC0 dokular)
+        uses: actions/cache@v4
+        with:
+          path: |
+            assets/textures/ph
+            assets/hdri
+            assets/models/ph
+          key: assets-${{ hashFiles('tools/fetch_assets.py', 'data/asset_slots.json') }}
+
+      - name: CC0 varlıkları indir (Poly Haven)
+        run: python3 tools/fetch_assets.py
+
+      - name: İmza anahtarı (önbellekte sabit tutulur)
+        id: ks
+        uses: actions/cache@v4
+        with:
+          path: ~/balat-keystore
+          key: balat-keystore-v1
+
+      - name: Anahtar yoksa oluştur
+        if: steps.ks.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/balat-keystore
+          keytool -genkeypair -keystore ~/balat-keystore/release.keystore -storetype PKCS12 \
+            -alias balat -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass balatbalat -keypass balatbalat -dname "CN=Project Balat, C=TR"
+
+      - name: Editör ayarları (Android SDK)
+        run: |
+          mkdir -p ~/.config/godot
+          JAVA=$(dirname $(dirname $(readlink -f $(which java))))
+          cat > ~/.config/godot/editor_settings-${{ steps.gd.outputs.mm }}.tres <<EOT
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          export/android/android_sdk_path = "$ANDROID_HOME"
+          export/android/java_sdk_path = "$JAVA"
+          EOT
+          cat ~/.config/godot/editor_settings-${{ steps.gd.outputs.mm }}.tres
+
+      - name: İçe aktar
+        run: |
+          godot --headless --import --path . 2>&1 | tail -n 40 || true
+          godot --headless --import --path . 2>&1 | grep -Ei "error|warn" | head -n 60 || true
+
+      - name: Otomatik testler (headless)
+        id: tests
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          timeout 420 godot --headless --path . res://tests/test_runner.tscn 2>&1 | tee test_output.txt | tail -n 120
+          if grep -Eq "Parse Error|SCRIPT ERROR|Failed to load script|Compile Error" test_output.txt; then
+            echo "Betik hatası bulundu"; grep -E -A3 "Parse Error|SCRIPT ERROR|Failed to load script|Compile Error" test_output.txt | head -n 80; exit 1
+          fi
+
+      - name: Android APK dışa aktar
+        env:
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: /home/runner/balat-keystore/release.keystore
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: balat
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: balatbalat
+        run: |
+          mkdir -p export
+          godot --headless --path . --export-release "Android" export/ProjectBalat.apk 2>&1 | tee export_output.txt | tail -n 60
+          ls -la export
+          test -f export/ProjectBalat.apk
+
+      - name: Ekran görüntüleri (gerçek oyun, Vulkan yazılım sürücüsü)
+        continue-on-error: true
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null
+          rm -rf ~/.local/share/godot/app_userdata/Project\ Balat/shots
+          timeout 900 xvfb-run -a -s "-screen 0 1600x900x24" godot --path . --resolution 1600x720 -- --shots 2>&1 | tee shots_output.txt | tail -n 60 || true
+          mkdir -p shots && cp -r ~/.local/share/godot/app_userdata/Project\ Balat/shots/* shots/ 2>/dev/null || true
+          ls -la shots
+
+      - name: Kaynak kodu paketi
+        run: |
+          git archive --format=zip -o export/ProjectBalat_Source.zip HEAD
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: project-balat
+          path: |
+            export/ProjectBalat.apk
+            shots/
+            test_output.txt
+
+      - name: Ekran görüntülerini 'screenshots' dalına koy
+        if: always()
+        run: |
+          mkdir -p /tmp/sb/shots
+          cp -r shots/. /tmp/sb/shots/ 2>/dev/null || true
+          for f in test_output.txt shots_output.txt export_output.txt assets/textures/ph/chosen.json; do cp "$f" /tmp/sb/ 2>/dev/null || true; done
+          echo "${{ github.sha }}" > /tmp/sb/COMMIT
+          cd /tmp/sb && git init -q -b screenshots && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "Screenshots for ${{ github.sha }}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots
+
+      - name: Testler geçmediyse dur
+        if: steps.tests.outcome != 'success'
+        run: |
+          echo "Testler geçmedi, sürüm yayınlanmıyor."; exit 1
+
+      - name: GitHub Release
+        if: github.event_name == 'push' || inputs.release
+        run: |
+          V="1.0.${{ github.run_number }}"
+          cp export/ProjectBalat.apk "export/ProjectBalat_V${V}.apk"
+          cp export/ProjectBalat_Source.zip "export/ProjectBalat_Source_V${V}.zip"
+          gh release create "v${V}" "export/ProjectBalat_V${V}.apk" "export/ProjectBalat_Source_V${V}.zip" \
+            --title "Project Balat ${V}" --notes "Godot ${{ steps.gd.outputs.tag }} ile derlendi. Commit ${{ github.sha }}" --latest
+        env:
+          GH_TOKEN: ${{ github.token }}
