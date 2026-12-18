@@ -101,7 +101,7 @@ func _run() -> void:
 	check("Tüm işletme tabelaları Türkçe adıyla var", sign_missing.is_empty(), str(sign_missing))
 	check("Sokak lambaları var", builder.lamps.size() >= 10, str(builder.lamps.size()))
 	check("Canlı öğeler (tekne, vapur, martı) var", builder.animated.size() >= 10, str(builder.animated.size()))
-	for id in ["BLT-ST-01", "BLT-FERRY-01"]:
+	for id: String in ["BLT-ST-01", "BLT-FERRY-01"]:
 		check("Kayıt var: " + id, not Registry.get_entry(id).is_empty())
 
 	var stats := {"verts": 0, "meshes": 0, "surfaces": 0}

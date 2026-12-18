@@ -306,10 +306,10 @@ func _run_shots() -> void:
 				_shot_cam(pos, look)
 			_:
 				_shot_cam(pos, look)
-		for i in 40:
+		for i in 14:
 			await get_tree().process_frame
 		animator._update_lamps()
-		for i in 8:
+		for i in 4:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		var img := get_viewport().get_texture().get_image()

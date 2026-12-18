@@ -117,7 +117,7 @@ func bench(k: MeshKit, p: Vector3, yaw: float, _rng: RandomNumberGenerator) -> v
 	var bs := Basis(Vector3.UP, yaw)
 	var xf := func(v: Vector3) -> Vector3: return p + bs * v
 	k.color = Color(0.06, 0.06, 0.06, 0.4)
-	for sx in [-0.75, 0.75]:
+	for sx: float in [-0.75, 0.75]:
 		k.box("metal", Transform3D(bs, xf.call(Vector3(sx, 0.22, 0))), Vector3(0.06, 0.44, 0.5))
 		k.box("metal", Transform3D(bs, xf.call(Vector3(sx, 0.62, -0.2))), Vector3(0.05, 0.42, 0.05))
 	k.color = Color(0.55, 0.38, 0.24, 0.4)
@@ -133,7 +133,7 @@ func _build_coast_road(root: Node3D, rng: RandomNumberGenerator) -> void:
 	# kuzey kaldırımı (meydan önü hariç değil: alçak kaldırım)
 	k.color = Color(0.82, 0.8, 0.76, 0.5)
 	_ground_grid(k, "concrete", -130, 130, 44.0, 45.84, 10.0, 0.15, 0.0)
-	for zz in [45.84, 53.0]:
+	for zz: float in [45.84, 53.0]:
 		var face_z: float = zz
 		var tl := k.tile_of("curb")
 		if zz < 50.0:
@@ -182,8 +182,8 @@ func _build_coast_road(root: Node3D, rng: RandomNumberGenerator) -> void:
 	d.color = Color(0.2, 0.26, 0.22, 0.5)
 	d.aabox("plastic", cp + Vector3(-0.72, 1.25, -0.55), cp + Vector3(0.72, 1.33, 0.52))
 	d.color = Color(0.05, 0.05, 0.05, 0.5)
-	for wx in [-0.55, 0.55]:
-		for wz in [-0.38, 0.38]:
+	for wx: float in [-0.55, 0.55]:
+		for wz: float in [-0.38, 0.38]:
 			d.cylinder("rubber", cp + Vector3(wx - 0.04, 0.09, wz), cp + Vector3(wx + 0.04, 0.09, wz), 0.09, 8, null, true)
 	_add_mesh(root, d, "CoastProps", false, 80.0)
 	var body := StaticBody3D.new()
@@ -217,12 +217,12 @@ func _build_promenade(root: Node3D, rng: RandomNumberGenerator) -> void:
 			continue
 		r.cylinder("metal", Vector3(x, y0, 65.85), Vector3(x, y0 + 1.05, 65.85), 0.035, 6, null, true)
 		x += 2.0
-	for seg in [[-128.0, 29.0], [47.0, 128.0]]:
-		for hy in [0.35, 0.7, 1.02]:
+	for seg: Array in [[-128.0, 29.0], [47.0, 128.0]]:
+		for hy: float in [0.35, 0.7, 1.02]:
 			r.cylinder("metal", Vector3(seg[0], y0 + hy, 65.85), Vector3(seg[1], y0 + hy, 65.85), 0.022 if hy < 1.0 else 0.03, 6)
 	_add_mesh(root, r, "Railing", false, 120.0)
 	var body := StaticBody3D.new()
-	for seg in [[-130.0, 29.0], [47.0, 130.0]]:
+	for seg: Array in [[-130.0, 29.0], [47.0, 130.0]]:
 		var cs := CollisionShape3D.new()
 		var bs := BoxShape3D.new()
 		bs.size = Vector3(seg[1] - seg[0], 3.0, 0.3)
@@ -291,7 +291,7 @@ func _build_pier(root: Node3D, rng: RandomNumberGenerator) -> void:
 	k.color = Color(0.3, 0.3, 0.3, 0.5)
 	var pz := 68.0
 	while pz < 92.0:
-		for px in [30.4, 38.0, 45.6]:
+		for px: float in [30.4, 38.0, 45.6]:
 			k.cylinder("metal", Vector3(px, terrain.WATER_Y - 2.0, pz), Vector3(px, y - 0.25, pz), 0.2, 8)
 		pz += 4.0
 	# iskele binası
@@ -462,10 +462,10 @@ func _build_far_shore(root: Node3D, rng: RandomNumberGenerator) -> void:
 		mq.aabox("stone", c + Vector3(-22, 0, -22) * s, c + Vector3(22, 18, 22) * s)
 		mq.color = Color(0.55, 0.6, 0.62, 0.5)
 		mq.sphere("zinc", c + Vector3(0, 18, 0) * s, Vector3(16, 16, 16) * s, 14, 7)
-		for dx in [-1.0, 1.0]:
+		for dx: float in [-1.0, 1.0]:
 			mq.sphere("zinc", c + Vector3(dx * 16, 16, 0) * s, Vector3(8, 8, 8) * s, 10, 5)
 		mq.color = Color(0.85, 0.83, 0.8, 0.5)
-		for corner in [Vector2(-26, -26), Vector2(26, -26), Vector2(-26, 26), Vector2(26, 26)]:
+		for corner: Vector2 in [Vector2(-26, -26), Vector2(26, -26), Vector2(-26, 26), Vector2(26, 26)]:
 			var mp := c + Vector3(corner.x, 0, corner.y) * s
 			mq.cylinder("stone", mp, mp + Vector3(0, 52, 0) * s, 2.0 * s, 8)
 			mq.cylinder("stone", mp + Vector3(0, 40, 0) * s, mp + Vector3(0, 41.5, 0) * s, 3.0 * s, 8, null, true)
@@ -476,7 +476,7 @@ func _build_far_shore(root: Node3D, rng: RandomNumberGenerator) -> void:
 	mq.color = Color(0.7, 0.72, 0.74, 0.5)
 	var bx := 1250.0
 	mq.aabox("zinc", Vector3(bx - 8, terrain.WATER_Y + 12, 0), Vector3(bx + 8, terrain.WATER_Y + 14, 660))
-	for tz in [220.0, 440.0]:
+	for tz: float in [220.0, 440.0]:
 		mq.aabox("zinc", Vector3(bx - 2, terrain.WATER_Y, tz - 2), Vector3(bx + 2, terrain.WATER_Y + 70, tz + 2))
 		for k2 in 8:
 			var off := 18.0 + k2 * 12.0
@@ -544,7 +544,7 @@ func _build_gulls(root: Node3D, rng: RandomNumberGenerator) -> void:
 		var center := Vector3(rng.randf_range(-60, 60), rng.randf_range(9, 22), rng.randf_range(62, 110))
 		n.set_meta("gull", {"center": center, "radius": rng.randf_range(8, 22), "speed": rng.randf_range(0.25, 0.45) * (1 if rng.randf() < 0.5 else -1), "phase": rng.randf() * TAU, "lw": lnode, "rw": rnode})
 		n.position = center
-		for c in [body, lnode, rnode]:
+		for c: MeshInstance3D in [body, lnode, rnode]:
 			c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(n)
 		animated.append(n)

@@ -69,7 +69,7 @@ func tri(key: String, p0: Vector3, p1: Vector3, p2: Vector3, uv0: Vector2, uv1: 
 	var t := (p1 - p0).normalized()
 	var b: int = s["v"].size()
 	var c: Color = color if col == null else col
-	for p in [p0, p1, p2]:
+	for p: Vector3 in [p0, p1, p2]:
 		s["v"].append(p)
 		s["n"].append(n)
 		s["t"].append_array([t.x, t.y, t.z, 1.0])
@@ -90,7 +90,7 @@ func planar_quad(key: String, p0: Vector3, p1: Vector3, p2: Vector3, p3: Vector3
 	var n := right.cross(p3 - p0).normalized()
 	var up := n.cross(right).normalized()
 	var uvs := []
-	for p in [p0, p1, p2, p3]:
+	for p: Vector3 in [p0, p1, p2, p3]:
 		uvs.append(Vector2(p.dot(right), -p.dot(up)) / tl)
 	quad(key, p0, p1, p2, p3, uvs, [], col)
 

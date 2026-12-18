@@ -78,7 +78,7 @@ func _build_chunk(root: Node3D, z0: float, z1: float, idx: int, rng: RandomNumbe
 	while z < z1 - 0.01:
 		var ze := minf(z + step, z1)
 		# yol (iki yarı) ve ortadaki kanal
-		for side in [-1.0, 1.0]:
+		for side: float in [-1.0, 1.0]:
 			var pts := [CHANNEL, 0.8, 1.6, ROAD_HALF]
 			for i in pts.size() - 1:
 				var la: float = pts[i] * side
@@ -87,7 +87,7 @@ func _build_chunk(root: Node3D, z0: float, z1: float, idx: int, rng: RandomNumbe
 		kit.color = Color(0.85, 0.83, 0.8, kit.color.a)
 		_strip(kit, "curb", z, ze, -CHANNEL, CHANNEL)
 		# bordür üstü + kaldırım
-		for side in [-1.0, 1.0]:
+		for side: float in [-1.0, 1.0]:
 			var c0 := ROAD_HALF * side
 			var c0u := (ROAD_HALF + 0.001) * side
 			var c1 := (ROAD_HALF + CURB_W) * side
@@ -129,7 +129,7 @@ func _build_chunk(root: Node3D, z0: float, z1: float, idx: int, rng: RandomNumbe
 		var p := _pt(zc + rng.randf_range(-3, 3), l)
 		dk.color = Color(0.22, 0.21, 0.2, 0.3)
 		dk.cylinder("metal", p + Vector3(0, -0.02, 0), p + Vector3(0, 0.025, 0), 0.34, 14, null, true)
-	for side in [-1.0, 1.0]:
+	for side: float in [-1.0, 1.0]:
 		var gp := _pt(z0 + rng.randf_range(1, 9), (ROAD_HALF - 0.25) * side)
 		dk.color = Color(0.1, 0.1, 0.1, 0.6)
 		dk.box("metal", Transform3D(Basis(), gp + Vector3(0, 0.005, 0)), Vector3(0.45, 0.03, 0.3))

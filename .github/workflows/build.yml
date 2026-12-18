@@ -135,6 +135,7 @@ jobs:
           test -f export/ProjectBalat.apk
 
       - name: Ekran görüntüleri (gerçek oyun, Vulkan yazılım sürücüsü)
+        if: steps.tests.outcome == 'success'
         continue-on-error: true
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq mesa-vulkan-drivers xvfb > /dev/null

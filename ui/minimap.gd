@@ -29,7 +29,7 @@ func collect(buildings_root: Node3D, terrain: Terrain, z_top: float, z_bot: floa
 		var d: float = info["depth"]
 		var xf: Transform3D = (b as Node3D).global_transform
 		var pts := PackedVector2Array()
-		for c in [Vector3(0, 0, 0), Vector3(w, 0, 0), Vector3(w, 0, -d), Vector3(0, 0, -d)]:
+		for c: Vector3 in [Vector3(0, 0, 0), Vector3(w, 0, 0), Vector3(w, 0, -d), Vector3(0, 0, -d)]:
 			var p: Vector3 = xf * c
 			pts.append(Vector2(p.x, p.z))
 		footprints.append(pts)
@@ -62,7 +62,7 @@ func _draw() -> void:
 	draw_style_box(sb, Rect2(Vector2.ZERO, size))
 	# deniz (z >= 66)
 	var sea := PackedVector2Array()
-	for q in [Vector2(-400, 66), Vector2(400, 66), Vector2(400, 600), Vector2(-400, 600)]:
+	for q: Vector2 in [Vector2(-400, 66), Vector2(400, 66), Vector2(400, 600), Vector2(-400, 600)]:
 		sea.append(_w2m(q))
 	draw_colored_polygon(sea, Color(0.18, 0.35, 0.45, 0.85))
 	# sahil yolu ve meydan
@@ -97,6 +97,6 @@ func _draw() -> void:
 
 func _rect_world(r: Rect2, col: Color) -> void:
 	var poly := PackedVector2Array()
-	for q in [r.position, r.position + Vector2(r.size.x, 0), r.end, r.position + Vector2(0, r.size.y)]:
+	for q: Vector2 in [r.position, r.position + Vector2(r.size.x, 0), r.end, r.position + Vector2(0, r.size.y)]:
 		poly.append(_w2m(q))
 	draw_colored_polygon(poly, col)

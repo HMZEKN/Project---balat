@@ -115,10 +115,10 @@ func _chair(k: MeshKit, p: Vector3, yaw: float) -> void:
 	var bs := Basis(Vector3.UP, yaw)
 	var f := func(v: Vector3) -> Vector3: return p + bs * v
 	k.color = Color(0.42, 0.28, 0.17, 0.5)
-	for lx in [-0.18, 0.18]:
-		for lz in [-0.18, 0.18]:
+	for lx: float in [-0.18, 0.18]:
+		for lz: float in [-0.18, 0.18]:
 			k.cylinder("wood", f.call(Vector3(lx, 0, lz)), f.call(Vector3(lx, 0.44, lz)), 0.018, 5)
-	for lx in [-0.18, 0.18]:
+	for lx: float in [-0.18, 0.18]:
 		k.cylinder("wood", f.call(Vector3(lx, 0.44, -0.18)), f.call(Vector3(lx * 0.95, 0.9, -0.22)), 0.018, 5)
 	k.box("wood", Transform3D(bs, f.call(Vector3(0, 0.86, -0.215))), Vector3(0.38, 0.06, 0.025))
 	k.box("wood", Transform3D(bs, f.call(Vector3(0, 0.7, -0.205))), Vector3(0.38, 0.04, 0.02))
@@ -128,8 +128,8 @@ func _chair(k: MeshKit, p: Vector3, yaw: float) -> void:
 
 func _tea_table(k: MeshKit, rng: RandomNumberGenerator, p: Vector3, tavla: bool) -> void:
 	k.color = Color(0.35, 0.24, 0.15, 0.5)
-	for lx in [-0.26, 0.26]:
-		for lz in [-0.26, 0.26]:
+	for lx: float in [-0.26, 0.26]:
+		for lz: float in [-0.26, 0.26]:
 			k.cylinder("wood", p + Vector3(lx, 0, lz), p + Vector3(lx, 0.68, lz), 0.02, 5)
 	k.aabox("wood", p + Vector3(-0.32, 0.68, -0.32), p + Vector3(0.32, 0.71, 0.32))
 	k.color = Color(0.82, 0.78, 0.7, 0.5)

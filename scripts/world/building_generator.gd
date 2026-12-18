@@ -336,7 +336,7 @@ func _build_window(kit: MeshKit, dk: MeshKit, rng: RandomNumberGenerator, r: Rec
 		for i in range(1, n):
 			var bx := x0 + r.size.x * i / n
 			dk.cylinder("metal", Vector3(bx, y0, 0.05), Vector3(bx, y1, 0.05), 0.011, 4)
-		for yy in [y0 + 0.12, y1 - 0.12, (y0 + y1) * 0.5]:
+		for yy: float in [y0 + 0.12, y1 - 0.12, (y0 + y1) * 0.5]:
 			dk.aabox("metal", Vector3(x0, yy - 0.015, 0.03), Vector3(x1, yy + 0.015, 0.07))
 	# panjur (ahşap kepenk)
 	elif kind == "upper" and rng.randf() < 0.3:
@@ -469,7 +469,7 @@ func _build_balcony(dk: MeshKit, rng: RandomNumberGenerator, x0: float, x1: floa
 			var pb := Vector3(cx + cos(a1) * 0.12, ly + 0.55 + sin(a1) * 0.12, d - 0.026)
 			dk.cylinder("metal", pa, pb, 0.008, 3)
 	var nside := int(d / 0.11)
-	for side_x in [x0 + 0.02, x1 - 0.02]:
+	for side_x: float in [x0 + 0.02, x1 - 0.02]:
 		for i in range(1, nside):
 			var bz := d * i / nside
 			dk.aabox("metal", Vector3(side_x - 0.009, ly, bz - 0.009), Vector3(side_x + 0.009, ly + hr - 0.04, bz + 0.009))
@@ -506,7 +506,7 @@ func _build_door(kit: MeshKit, dk: MeshKit, rng: RandomNumberGenerator, r: Rect2
 	# kapı panelleri
 	var mid := (x0 + x1) * 0.5
 	dk.aabox("wood", Vector3(mid - 0.02, y0, -rec), Vector3(mid + 0.02, leaf_top, -rec + 0.03))
-	for px in [[x0 + 0.1, mid - 0.08], [mid + 0.08, x1 - 0.1]]:
+	for px: Array in [[x0 + 0.1, mid - 0.08], [mid + 0.08, x1 - 0.1]]:
 		dk.aabox("wood", Vector3(px[0], y0 + 0.25, -rec), Vector3(px[1], y0 + 0.9, -rec + 0.025))
 		dk.aabox("wood", Vector3(px[0], y0 + 1.05, -rec), Vector3(px[1], leaf_top - 0.15, -rec + 0.025))
 	dk.aabox("wood", Vector3(x0, leaf_top, -rec - 0.02), Vector3(x1, leaf_top + 0.06, -rec + 0.03))

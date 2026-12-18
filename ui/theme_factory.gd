@@ -26,7 +26,7 @@ static func make() -> Theme:
 	pr.border_color = Color(0.95, 0.75, 0.4, 0.9)
 	var fo := n.duplicate() as StyleBoxFlat
 	fo.border_color = Color(0.95, 0.75, 0.4, 0.9)
-	for s in ["normal", "disabled"]:
+	for s: String in ["normal", "disabled"]:
 		t.set_stylebox(s, "Button", n)
 	t.set_stylebox("hover", "Button", hv)
 	t.set_stylebox("pressed", "Button", pr)

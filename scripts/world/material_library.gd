@@ -53,7 +53,7 @@ func tex(slot: String, map: String) -> Texture2D:
 	if _tex_cache.has(key):
 		return _tex_cache[key]
 	var t: Texture2D = null
-	for ext in ["jpg", "png"]:
+	for ext: String in ["jpg", "png"]:
 		var p := TEX_ROOT + slot + "/" + map + "." + ext
 		if ResourceLoader.exists(p):
 			t = load(p)

@@ -115,7 +115,7 @@ func plan(parent: Node3D) -> void:
 	parent.add_child(bnode)
 	var groups := []
 	# yokuşun iki yakası
-	for side in [1.0, -1.0]:
+	for side: float in [1.0, -1.0]:
 		var lots := _street_lots(side, z_top, z_bot, rng)
 		var where := "street_e" if side > 0.0 else "street_w"
 		for i in lots.size():
