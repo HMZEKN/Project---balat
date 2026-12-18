@@ -201,14 +201,20 @@ func _try_step(motion: Vector3) -> void:
 	if test_move(xf, up):
 		return
 	xf.origin += up
-	if test_move(xf, motion):
+	# kapsülün yuvarlak tabanı basamak kenarını aşabilsin diye en az 12 cm ilerle
+	var fwd := motion
+	if fwd.length() < 0.12:
+		fwd = fwd.normalized() * 0.12
+	if test_move(xf, fwd):
 		return
-	xf.origin += motion
+	xf.origin += fwd
 	var col := KinematicCollision3D.new()
 	if test_move(xf, Vector3(0, -STEP_HEIGHT - 0.05, 0), col):
-		if col.get_normal().y < 0.7:
+		var landed := xf.origin + col.get_travel()
+		# düz bir yüzeye ya da (merdivende) basamak kenarına, yukarıda kalarak oturduysa kabul et
+		if col.get_normal().y < 0.7 and landed.y - global_position.y < 0.05:
 			return
-		xf.origin += col.get_travel()
+		xf.origin = landed
 		global_transform = xf
 		velocity.y = 0.0
 

@@ -13,7 +13,7 @@ const TERRACE_Y := 2.6
 const STAIR_X := 98.0
 const STAIR_W := 3.2
 const STEP_H := 0.165
-const STEP_D := 0.34
+const STEP_D := 0.4
 const PLAZA_C := Vector2(98.0, 36.0)
 
 var lib: MaterialLibrary
