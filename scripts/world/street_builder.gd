@@ -15,6 +15,7 @@ var lib: MaterialLibrary
 var terrain: Terrain
 var lamp_nodes: Array[Node3D] = []
 var chunk_len := 10.0
+var gaps := {}   # taraf -> [[za, zb], ...] ara sokak ağızları (kablo bağlanmaz)
 
 
 func _init(l: MaterialLibrary, t: Terrain) -> void:
@@ -207,6 +208,9 @@ func _build_cables(root: Node3D, z_top: float, z_bot: float, rng: RandomNumberGe
 		var a := _pt(za, -FACADE)
 		var b := _pt(zb, FACADE)
 		var kind := rng.randf()
+		if _in_gap(-1.0, za) or _in_gap(1.0, zb):
+			z += rng.randf_range(5.0, 9.0)
+			continue
 		if kind < 0.55:
 			a.y = terrain.height(a.x, a.z) + rng.randf_range(6.5, 8.0)
 			b.y = terrain.height(b.x, b.z) + rng.randf_range(6.5, 8.0)
@@ -250,6 +254,13 @@ func _build_cables(root: Node3D, z_top: float, z_bot: float, rng: RandomNumberGe
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	mi.visibility_range_end = 90.0
 	root.add_child(mi)
+
+
+func _in_gap(side: float, z: float) -> bool:
+	for g: Array in gaps.get(side, []):
+		if z > float(g[0]) - 0.6 and z < float(g[1]) + 0.6:
+			return true
+	return false
 
 
 func _catenary(k: MeshKit, key: String, a: Vector3, b: Vector3, sag: float, r: float, seg: int) -> Array:

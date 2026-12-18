@@ -300,6 +300,10 @@ func _run_shots() -> void:
 		["15_park_terrace", 11.0, 0, Vector3(108, 2.75, 22), Vector3(60, 0, 60), "ground"],
 		["16_plaza_life", 10.5, 1, Vector3(10, 0.15, 41), Vector3(-4, 0.4, 37.5), "ground"],
 		["17_photo_mode", 16.8, 1, Vector3.ZERO, Vector3.ZERO, "photo"],
+		# ara sokaklar: konum ve bakış sokağın yerel ekseninde (x boyunca, z yanlara)
+		["18_alley_stairs", 15.5, 1, Vector3(1.0, 0, -0.6), Vector3(16.0, 2.4, 0.3), "alley:BLT-ST-03"],
+		["19_alley_fountain", 11.5, 0, Vector3(2.0, 0, 0.5), Vector3(22.0, 1.0, -0.2), "alley:BLT-ST-02"],
+		["20_alley_night", 21.8, 0, Vector3(6.0, 0, 0.6), Vector3(22.0, 1.4, -0.3), "alley:BLT-ST-02"],
 	]
 	for s in list:
 		var name: String = s[0]
@@ -338,6 +342,14 @@ func _run_shots() -> void:
 			"ground":
 				pos.y += 1.75
 				_shot_cam(pos, look)
+			_ when mode.begins_with("alley:"):
+				var al := builder.alleys
+				var af: Dictionary = al._frames[mode.substr(6)]
+				var wp := al._world(af, pos.x, pos.z)
+				wp.y = al._ground(af, pos.x, pos.z) + 1.7
+				var wl := al._world(af, look.x, look.z)
+				wl.y = al._ground(af, minf(look.x, float(af["len"]) - 0.1), look.z) + look.y
+				_shot_cam(wp, wl)
 			_:
 				_shot_cam(pos, look)
 		for i in 14:

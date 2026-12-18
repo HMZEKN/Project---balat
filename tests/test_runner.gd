@@ -225,6 +225,25 @@ func _run() -> void:
 	pl.move_input = Vector2.ZERO
 	check("Park merdiveninden terasa çıkılıyor", pl.global_position.y > ParkBuilder.TERRACE_Y - 0.25 and pl.global_position.z < ParkBuilder.Z_WALL,
 		"y %.2f -> %.2f, z %.2f" % [y_foot, pl.global_position.y, pl.global_position.z])
+	# ara sokaklar: kayıtlı; ana caddeden merdivenli sokağa girilip sahanlığa çıkılıyor
+	check("Ara sokaklar kurulu (BLT-ST-02, BLT-ST-03)", not Registry.get_entry("BLT-ST-02").is_empty() and not Registry.get_entry("BLT-ST-03").is_empty())
+	var af: Dictionary = builder.alleys._frames["BLT-ST-03"]
+	var au: Vector3 = af["u"]
+	var a_start := builder.alleys._world(af, 0.0, 0.0)
+	pl.global_position = Vector3(a_start.x, builder.walk_height(a_start.x, a_start.z) + 0.3, a_start.z)
+	pl.velocity = Vector3.ZERO
+	pl.yaw = atan2(-au.x, -au.z)
+	pl.rotation = Vector3(0, pl.yaw, 0)
+	for i in 20:
+		await get_tree().physics_frame
+	pl.move_input = Vector2(0, 1)
+	for i in 640:
+		await get_tree().physics_frame
+	pl.move_input = Vector2.ZERO
+	var a_top: float = float(af["base_y"]) + int(af["steps"]) * SideStreetBuilder.STEP_H
+	var a_loc := builder.alleys._local(af, pl.global_position.x, pl.global_position.z)
+	check("Merdivenli Sokak'tan sahanlığa çıkılıyor", pl.global_position.y > a_top - 0.25 and a_loc.x > 9.0 + int(af["steps"]) * SideStreetBuilder.STEP_D - 0.5,
+		"y %.2f / sahanlık %.2f, sokakta %.1f m" % [pl.global_position.y, a_top, a_loc.x])
 
 	# --- saat, hava, ayarlar
 	GameClock.set_paused(false)

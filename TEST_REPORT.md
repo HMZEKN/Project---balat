@@ -1,6 +1,6 @@
 # Test Raporu
 
-Son güncelleme: 18 Aralık 2026, sürüm v1.0.12 (fotoğraf modu bir sonraki derlemede).
+Son güncelleme: 18 Aralık 2026, sürüm v1.0.13 (ara sokaklar bir sonraki derlemede).
 
 ## Önce dürüst kısım
 
@@ -11,7 +11,7 @@ Son güncelleme: 18 Aralık 2026, sürüm v1.0.12 (fotoğraf modu bir sonraki de
 
 ## Otomatik testler
 
-`tests/test_runner.gd`, her derlemede başsız (headless) Godot ile çalışır. Biri bile kalırsa derleme durur ve Release çıkmaz. v1.0.12 derlemesinde **47 testin 47'si geçti.** Fotoğraf modu için 4 test daha eklendi.
+`tests/test_runner.gd`, her derlemede başsız (headless) Godot ile çalışır. Biri bile kalırsa derleme durur ve Release çıkmaz. v1.0.13 derlemesinde **51 testin 51'i geçti.** Ara sokaklar için 2 test daha eklendi.
 
 | Alan | Test | Sonuç |
 |---|---|---|
@@ -34,7 +34,8 @@ Son güncelleme: 18 Aralık 2026, sürüm v1.0.12 (fotoğraf modu bir sonraki de
 | Canlılar | 19 araç, 11 kedi, 27 güvercin; güvercin yaklaşınca sürüyle kaçıyor | Geçti |
 | Park | Park kurulu, merdivenden terasa yürüyerek çıkılıyor | Geçti |
 | Ses | Tüm ses dosyaları yükleniyor, döngüler dönüyor, 19 konumlu ses, ayak sesi | Geçti |
-| Fotoğraf modu | Açılıyor, arayüz gizleniyor, filtre değişiyor, kapanıyor | Yeni |
+| Fotoğraf modu | Açılıyor, arayüz gizleniyor, filtre değişiyor, kapanıyor; gerçek oyunda ÇEK ile PNG kaydediliyor | Geçti |
+| Ara sokaklar | İki sokak kurulu, ana caddeden merdivenli sokağa girilip sahanlığa çıkılıyor | Yeni |
 
 ## Ekran görüntüleri
 
@@ -58,7 +59,8 @@ Bu görüntülerle bulunan ve düzeltilen hatalar:
 ## Bilinen eksikler
 
 - Sesler sentezle üretildi; CI sunucusunda ses çıkışı olmadığı için kulakla dinlenmedi, yalnızca yüklenip çaldığı test edildi
-- Ara sokak yok (merdiven şimdilik parkta)
+- Yalnızca iki ara sokak var
+- Parktaki ağaç tepeleri hâlâ yuvarlak kümeler; daha ayrıntılı olmalı
 - Fotoğraf modu fotoğrafları uygulamanın kendi klasörüne kaydeder, telefon galerisinde görünmez
 - Arka plandaki evler basit kutular; uzaktan bakmak için yapıldı
 - Haritanın batı ucunda arka plan sert bitiyor, sis kısmen saklıyor

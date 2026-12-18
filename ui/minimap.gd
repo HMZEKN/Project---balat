@@ -8,6 +8,7 @@ var player_yaw := 0.0
 var footprints: Array = []   # her biri PackedVector2Array (dünya XZ)
 var shops: Array = []        # Vector2 (dünya XZ)
 var street_line := PackedVector2Array()
+var alley_lines: Array = []   # [başlangıç, bitiş] (dünya x,z)
 var scale_m := 1.35          # piksel / metre
 var _bg := Color(0.08, 0.09, 0.1, 0.62)
 
@@ -36,6 +37,14 @@ func collect(buildings_root: Node3D, terrain: Terrain, z_top: float, z_bot: floa
 		if not (info.get("business", {}) as Dictionary).is_empty():
 			var c2: Vector3 = xf * Vector3(w * 0.5, 0, 0.5)
 			shops.append(Vector2(c2.x, c2.z))
+	alley_lines.clear()
+	for a: Dictionary in SideStreetBuilder.ALLEYS:
+		var zm := (float(a["za"]) + float(a["zb"])) * 0.5
+		var sd: float = a["side"]
+		var n := terrain.street_normal(zm) * sd
+		var o := terrain.street_point(zm)
+		var e := o + n * (StreetBuilder.FACADE + float(a["length"]))
+		alley_lines.append([Vector2(o.x, o.z), Vector2(e.x, e.z)])
 	street_line.clear()
 	var z := z_top
 	while z <= z_bot:
@@ -75,6 +84,8 @@ func _draw() -> void:
 		for p in street_line:
 			pl.append(_w2m(p))
 		draw_polyline(pl, Color(0.55, 0.5, 0.42, 0.95), 7.6 * scale_m, true)
+		for al in alley_lines:
+			draw_line(_w2m(al[0]), _w2m(al[1]), Color(0.55, 0.5, 0.42, 0.95), 3.6 * scale_m, true)
 	for fp in footprints:
 		var poly := PackedVector2Array()
 		for p in fp:

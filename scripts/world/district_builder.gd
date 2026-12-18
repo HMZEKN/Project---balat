@@ -14,6 +14,7 @@ var coast: CoastBuilder
 var backdrop: BackdropBuilder
 var life: LifeBuilder
 var park: ParkBuilder
+var alleys: SideStreetBuilder
 var props: ShopProps
 var lamps: Array[Node3D] = []
 var animated: Array[Node3D] = []
@@ -28,6 +29,8 @@ func _init(l: MaterialLibrary, path: String) -> void:
 	data = JSON.parse_string(f.get_as_text()) if f else {}
 	buildings = BuildingGenerator.new(lib, terrain)
 	streets = StreetBuilder.new(lib, terrain)
+	alleys = SideStreetBuilder.new(lib, terrain, streets)
+	streets.gaps = {1.0: SideStreetBuilder.gaps_for(1.0), -1.0: SideStreetBuilder.gaps_for(-1.0)}
 	coast = CoastBuilder.new(lib, terrain)
 	backdrop = BackdropBuilder.new(lib, terrain)
 	park = ParkBuilder.new(lib, terrain, coast)
@@ -39,6 +42,10 @@ func _init(l: MaterialLibrary, path: String) -> void:
 func walk_height(x: float, z: float) -> float:
 	if park and ParkBuilder.contains(x, z):
 		return park.height(x, z)
+	if alleys:
+		var sh := alleys.height(x, z)
+		if not is_nan(sh):
+			return sh
 	if z >= 44.0 and z < 45.84:
 		return 0.15
 	if z >= 53.0:
@@ -77,19 +84,27 @@ func _col(a: Array) -> Color:
 ## Sokak boyunca parsel cephe köşeleri
 func _street_lots(side: float, z0: float, z1: float, rng: RandomNumberGenerator) -> Array:
 	var lots := []
+	var gaps := SideStreetBuilder.gaps_for(side)
 	var z := z0
 	while z < z1 - 3.0:
 		var wl := rng.randf_range(4.6, 7.4)
 		var ze := minf(z + wl, z1)
 		if z1 - ze < 4.0:
 			ze = z1
+		# ara sokak boşluğu: parsel boşluğun başında biter, sonraki boşluğun sonundan başlar
+		var skip_to := -INF
+		for g: Array in gaps:
+			var ga: float = g[0]
+			if ga > z and ga - ze < 4.0:
+				ze = ga
+				skip_to = g[1]
 		var pa := terrain.street_point(z) + terrain.street_normal(z) * StreetBuilder.FACADE * side
 		var pb := terrain.street_point(ze) + terrain.street_normal(ze) * StreetBuilder.FACADE * side
 		if side > 0.0:
 			lots.append({"p0": pa, "p1": pb, "z": (z + ze) * 0.5})
 		else:
 			lots.append({"p0": pb, "p1": pa, "z": (z + ze) * 0.5})
-		z = ze
+		z = ze if skip_to == -INF else skip_to
 	return lots
 
 
@@ -115,6 +130,10 @@ func plan(parent: Node3D) -> void:
 	var z_top: float = st["z_top"]
 	var z_bot: float = st["z_bottom"]
 	_jobs.append(func(): streets.build(parent, z_top, z_bot, rng))
+	_jobs.append(func():
+		var srng := RandomNumberGenerator.new()
+		srng.seed = 1881
+		alleys.build(parent, srng))
 	_jobs.append(func(): coast.build(parent, rng))
 	_jobs.append(func():
 		var brng := RandomNumberGenerator.new()
@@ -213,6 +232,7 @@ func plan(parent: Node3D) -> void:
 		animated.append_array(life.animated)
 		animated.append_array(park.animated)
 		lamps.append_array(park.lamp_nodes)
+		lamps.append_array(alleys.lamp_nodes)
 		_bounds(parent)
 	)
 	# başlangıç: yokuşun ortası, Haliç'e doğru bakış
